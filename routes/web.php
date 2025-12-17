@@ -34,3 +34,7 @@ Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
 Route::get('/mon-compte', [UserController::class, 'dashboard'])
     ->middleware('auth')
     ->name('user.dashboard');
+
+Route::post('/articles/{article}/like', [ArticleController::class, 'toggleLike'])
+    ->name('article.like')
+    ->middleware('auth');
