@@ -36,8 +36,7 @@
 
 
 
-    <section>
-        <h3>Avez-vous aimé cet article ?</h3>
+    <x-card-button-like :article="$article" />
 
         @auth
             @php
@@ -136,6 +135,4 @@
             </button>
         </form>
     </div>
-
-
 @endsection
