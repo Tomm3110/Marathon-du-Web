@@ -32,7 +32,7 @@
         
         <div>
             <label for="image">Image:</label>
-            <input type="file" name="image" id="image" accept="image/*" required>
+            <input type="file" name="image" id="image" accept="image/*">
             @error('image')
                 <p>{{ $message }}</p>
             @enderror
