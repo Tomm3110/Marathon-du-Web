@@ -5,6 +5,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 
 
 Route::get('/', function () {
@@ -31,3 +32,6 @@ Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
     ->middleware('auth')
     ->name('user.follow');
 
+Route::get('/mon-compte', [UserController::class, 'profile'])
+    ->middleware('auth')
+    ->name('user.profile');
