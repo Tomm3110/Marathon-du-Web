@@ -160,6 +160,26 @@ class ArticleController extends Controller
 
     }
 
+    public function toggleLike(Request $request, Article $article)
+    {
+        $user = Auth::user();
+        $nature = $request->boolean('is_like');
+
+        $existingVote = $article->likes()->where('user_id', $user->id)->first();
+
+        if ($existingVote) {
+            if ((bool)$existingVote->pivot->nature === $nature) {
+                $article->likes()->detach($user->id);
+            } else {
+                $article->likes()->updateExistingPivot($user->id, ['nature' => $nature]);
+            }
+
+        } else {
+            $article->likes()->attach($user->id, ['nature' => $nature]);
+        }
+        return back();
+    }
+
     public function activer(Article $article) {
         $article->en_ligne = true;
         $article->save();
