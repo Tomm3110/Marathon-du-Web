@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 class ArticleController extends Controller
 {
     use AuthorizesRequests;
+
     public function show(Article $article)
     {
         $sessionKey = 'viewed_post_' . $article->id;
@@ -32,7 +33,7 @@ class ArticleController extends Controller
     public function create()
     {
         if (!auth()->check()) {
-        return redirect()->route('login')->with('error', 'Vous devez être connecté');
+            return redirect()->route('login')->with('error', 'Vous devez être connecté');
         }
 
         return view('article.create');
@@ -41,7 +42,7 @@ class ArticleController extends Controller
     public function store(Request $request)
     {
         if (!Auth::user()) {
-          abort(403);
+            abort(403);
         }
         $validatedData = $request->validate([
             'titre' => 'required|string|max:255',
@@ -56,10 +57,10 @@ class ArticleController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-        $imageName = time() . '.' . $request->image->extension();
-        $request->image->move(public_path('images'), $imageName);
-        $imagePath = '/images/' . $imageName;
-    }
+            $imageName = time() . '.' . $request->image->extension();
+            $request->image->move(public_path('images'), $imageName);
+            $imagePath = '/images/' . $imageName;
+        }
 
         $article = Article::create([
             'titre' => $validatedData['titre'],
@@ -75,7 +76,7 @@ class ArticleController extends Controller
         ]);
 
         return redirect()->route('article.show', ['article' => $article->id])
-                         ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
+            ->with('success', 'L article "' . $article->titre . '" a été publiée avec succès !');
     }
 
     public function home(Request $request)
@@ -84,7 +85,7 @@ class ArticleController extends Controller
 
         if ($request->has('search') && $request->search != '') {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('titre', 'like', "%{$search}%")
                     ->orWhere('resume', 'like', "%{$search}%");
             });
@@ -113,4 +114,5 @@ class ArticleController extends Controller
             'recents',
             'populaires'
         ));
+    }
 }
