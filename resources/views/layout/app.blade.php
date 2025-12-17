@@ -11,7 +11,7 @@
 <body>
     <header>
         <nav>
-            <a href="{{route('accueil')}}"><img class="img-land" src="{{Vite::asset('resources/images/logo.jpg')}}" alt="Arbre"></a>
+            <a href="{{route('accueil')}}"><img src="{{Vite::asset('resources/images/logo.jpg')}}" alt="Arbre"></a>
             <a href="{{route('accueil')}}">Accueil</a>
             <a href="{{route('test-vite')}}">Test Vite</a>
             <a href="#">Contact</a>
