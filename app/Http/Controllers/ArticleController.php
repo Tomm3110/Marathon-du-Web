@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
@@ -78,7 +79,8 @@ class ArticleController extends Controller
     }
 
     public function activer(Article $article) {
-        $article->update(['en_ligne'=>true]);
+        $article->en_ligne = true;
+        $article->save();
         return back()->with('success', 'L\'article a été publié avec succès !');
     }
 }
