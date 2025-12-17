@@ -76,6 +76,13 @@
             <x-card-article :article="$article" />
         @endforeach
 
+        @auth
+            <h2>Vos articles</h2>
+            @foreach($articleUtilisateur as $article)
+                <x-card-article :article="$article" />
+            @endforeach
+        @endauth
+
     @endif
 
 @endsection
