@@ -1,4 +1,5 @@
-@php use App\Models\Article; 
+@php use App\Models\Article;
+     use App\Models\Avis;
 @endphp
 @extends("layout.app")
 
@@ -28,7 +29,36 @@
     <p>Lu {{ $article->nb_vues }} fois</p>
     
     <h2>Commentaires</h2>
-    @foreach($article->avis as $commentaire)
-        <p><strong>{{ $commentaire->user->name }}</strong>: {{ $commentaire->contenu }}</p>
-    @endforeach
+    @if($article->avis->count() > 0)
+        @foreach($article->avis as $commentaire)
+            <div>
+                <p><strong>{{ $commentaire->user->name }}</strong> - <small>{{ $commentaire->created_at->format('d/m/Y H:i') }}</small></p>
+                <p>{{ $commentaire->contenu }}</p>
+                <hr>
+            </div>
+        @endforeach
+    @else
+        <p>Aucun commentaire pour le moment.</p>
+    @endif
+    
+    <hr>
+    
+    @auth
+        <h3>Ajouter un commentaire</h3>
+        <form action="{{ route('avis.store', $article) }}" method="POST">
+            @csrf
+            
+            <div>
+                <label for="contenu">Votre commentaire :</label>
+                <textarea name="contenu" id="contenu" rows="4" required></textarea>
+                @error('contenu')
+                    <p style="color: red;">{{ $message }}</p>
+                @enderror
+            </div>
+            
+            <button type="submit">Envoyer le commentaire</button>
+        </form>
+    @else
+        <p>Vous devez être connecté pour commenter.</p>
+    @endauth
 @endsection
