@@ -12,7 +12,7 @@
                 <h1>Bonjour, {{ $user->name }} 👋</h1>
                 <p>{{ $user->email }}</p>
 
-                <a href="#{{--{{ route('profile.edit') }}--}}" class="btn btn-outline-primary btn-sm">
+                <a href="{{ route('user.edit', $user) }}" class="btn btn-outline-primary btn-sm">
                     ️ Modifier mon profil
                 </a>
             </div>
@@ -25,7 +25,7 @@
         <div class="col-md-12 mb-4">
             <h3>Mes articles en cours de rédaction</h3>
             @if($mesBrouillons->isEmpty())
-                <p class="text-muted">Aucun brouillon. <a href="#">Écrire un article ?</a></p>
+                <p class="text-muted">Aucun brouillon. <a href="{{ route('article.create') }}">Écrire un article ?</a></p>
             @else
                 <div class="list-group">
                     @foreach($mesBrouillons as $article)
