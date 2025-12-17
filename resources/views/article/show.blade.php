@@ -24,6 +24,8 @@
     </ul>
     
     <p>Likes: {{ $article->likes->count() }}</p>
+
+    <p>Lu {{ $article->nb_vues }} fois</p>
     
     <h2>Commentaires</h2>
     @foreach($article->avis as $commentaire)
