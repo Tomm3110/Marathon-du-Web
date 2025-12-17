@@ -21,5 +21,7 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+Route::get('/article/create', [ArticleController::class, 'create'])->name("article.create");
+Route::post('/article', [ArticleController::class, 'store'])->name("article.store");
 Route::get('/article/{article}', [ArticleController::class, 'show'])->name("article.show");
 
