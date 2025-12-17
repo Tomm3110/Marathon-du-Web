@@ -76,4 +76,9 @@ class ArticleController extends Controller
                          ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
     
     }
+
+    public function activer(Article $article) {
+        $article->update(['en_ligne'=>true]);
+        return back()->with('success', 'L\'article a été publié avec succès !');
+    }
 }
