@@ -4,6 +4,7 @@ use App\Models\Article;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\UserController;
 
 
 Route::get('/', [ArticleController::class, 'home'])->name('homepage');
@@ -21,4 +22,9 @@ Route::get('/home', function () {
 })->name("home");
 
 Route::get('/article/{article}', [ArticleController::class, 'show'])->name("article.show");
+
+Route::get('/profil/{user}', [UserController::class, 'show'])->name('user.show');
+Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
+    ->middleware('auth')
+    ->name('user.follow');
 
