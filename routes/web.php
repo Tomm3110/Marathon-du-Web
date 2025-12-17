@@ -1,12 +1,14 @@
 <?php
 
+use App\Models\Article;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 
 
 Route::get('/', function () {
-    return view('welcome');
+    $articles = Article::inRandomOrder()->take(4)->get();
+    return view('welcome', compact('articles'));
 })->name("accueil");
 
 Route::get('/contact', function () {
