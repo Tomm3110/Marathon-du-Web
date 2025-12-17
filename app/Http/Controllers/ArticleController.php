@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth; 
 
 class ArticleController extends Controller
 {
@@ -33,7 +34,7 @@ class ArticleController extends Controller
     public function create()
     {
         if (!auth()->check()) {
-            return redirect()->route('login')->with('error', 'Vous devez être connecté');
+        return redirect()->route('register')->with('error', 'Vous devez être connecté');
         }
 
         return view('article.create');
@@ -81,6 +82,9 @@ class ArticleController extends Controller
 
     public function home(Request $request)
     {
+
+        $articleUtilisateur = auth()->user() ? auth()->user()->mesArticles : collect();
+
         $query = Article::query()->where('en_ligne', true);
 
         if ($request->has('search') && $request->search != '') {
@@ -99,7 +103,7 @@ class ArticleController extends Controller
             $query->where('accessibilite_id', $request->accessibilite_id);
         }
 
-        $articlesFiltrés = $query->latest()->get();
+        $articlesFiltres = $query->latest()->get();
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
@@ -108,11 +112,48 @@ class ArticleController extends Controller
         $populaires = Article::where('en_ligne', true)->orderByDesc('nb_vues')->take(3)->get();
 
         return view('welcome', compact(
-            'articlesFiltrés',
+            'articlesFiltres',
+            'articleUtilisateur',
             'rythmes',
             'accessibilites',
             'recents',
             'populaires'
         ));
+    }
+
+    public function edit(Article $article)
+    {
+        if (Auth::id() !== $article->user_id) {
+            abort(403);
+        }
+        return view('article.edit', compact('article'));
+    }
+
+    public function update(Request $request, Article $article)
+    {
+
+        $validatedData = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'media' => 'required|string',
+            'en_ligne' => 'required|boolean',
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $imageName = time() . '.' . $request->image->extension();
+            $request->image->move(public_path('images'), $imageName);
+            $validatedData['image'] = '/images/' . $imageName;
+        }
+
+        $article->update($validatedData);
+
+        return redirect()->route('article.show', ['article' => $article->id])
+                         ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.');
+
     }
 }
