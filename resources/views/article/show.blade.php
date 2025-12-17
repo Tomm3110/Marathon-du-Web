@@ -68,6 +68,9 @@
 
     </section>
 
+    <a href="{{ route('article.export', $article) }}">
+        💾 Exporter en .md
+    </a>
 
 
     <section>
