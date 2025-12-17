@@ -25,6 +25,10 @@ Route::get('/home', function () {
 
 Route::resource('article', ArticleController::class)->except(['index', 'destroy']);
 
+Route::patch('/article/{article}/activer', [ArticleController::class, 'activer'])
+    ->middleware("auth")
+    ->name('article.activer');
+
 Route::get('/profil/{user}', [UserController::class, 'show'])->name('user.show');
 Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
     ->middleware('auth')

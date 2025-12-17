@@ -4,6 +4,12 @@
 @extends("layout.app")
 
 @section('contenu')
+    @if(session('success'))
+        <div>
+            ✅ {{ session('success') }}
+        </div>
+    @endif
+
     <h1>{{ $article->titre }}</h1>
     
     <p><strong>Auteur:</strong> {{ $article->editeur->name }}</p>
@@ -29,7 +35,7 @@
     <p>Lu {{ $article->nb_vues }} fois</p>
 
 
-    
+
     <section>
         <h3>Avez-vous aimé cet article ?</h3>
 
@@ -72,7 +78,7 @@
 
     <section>
         <h2>Commentaires</h2>
-    
+
         @if($article->avis->count() > 0)
             @foreach($article->avis as $commentaire)
                 <div>
@@ -84,14 +90,14 @@
         @else
             <p>Aucun commentaire pour le moment.</p>
         @endif
-        
+
         <hr>
-        
+
         @auth
             <h3>Ajouter un commentaire</h3>
             <form action="{{ route('avis.store', $article) }}" method="POST">
                 @csrf
-                
+
                 <div>
                     <label for="contenu">Votre commentaire :</label>
                     <textarea name="contenu" id="contenu" rows="4" required></textarea>
@@ -99,7 +105,7 @@
                         <p style="color: red;">{{ $message }}</p>
                     @enderror
                 </div>
-                
+
                 <button type="submit">Envoyer le commentaire</button>
             </form>
         @else
@@ -107,5 +113,29 @@
         @endauth
     </section>
 
-    <hr>
+
+    @auth
+        @if(Auth::id() === $article->user_id && !$article->en_ligne)
+            <div class="brouillon-alert">
+                <strong>Cet article est un Brouillon.</strong> Vous seul pouvez le voir.
+                <form action="{{ route('article.activer', $article) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit">
+                        Publier maintenant
+                    </button>
+                </form>
+            </div>
+        @endif
+    @endauth
+
+    <div class="accueil">
+        <form action="{{ route('home') }}" method="GET">
+            <button type="submit">
+                Accueil
+            </button>
+        </form>
+    </div>
+
+
 @endsection

@@ -120,6 +120,7 @@ class ArticleController extends Controller
             'populaires'
         ));
     }
+
     public function edit(Article $article)
     {
         if (Auth::id() !== $article->user_id) {
@@ -144,7 +145,7 @@ class ArticleController extends Controller
         ]);
 
         $validatedData['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
-        
+
         if ($request->hasFile('image')) {
             $imageName = time() . '.' . $request->image->extension();
             $request->image->move(public_path('images'), $imageName);
@@ -154,7 +155,8 @@ class ArticleController extends Controller
         $article->update($validatedData);
 
         return redirect()->route('article.show', ['article' => $article->id])
-                         ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.');
+                         ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
+                         ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
 
     }
 
@@ -176,5 +178,11 @@ class ArticleController extends Controller
             $article->likes()->attach($user->id, ['nature' => $nature]);
         }
         return back();
+    }
+
+    public function activer(Article $article) {
+        $article->en_ligne = true;
+        $article->save();
+        return back()->with('success', 'L\'article a été publié avec succès !');
     }
 }
