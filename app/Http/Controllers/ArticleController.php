@@ -81,6 +81,9 @@ class ArticleController extends Controller
 
     public function home(Request $request)
     {
+
+        $articleUtilisateur = auth()->user() ? auth()->user()->mesArticles : collect();
+
         $query = Article::query()->where('en_ligne', true);
 
         if ($request->has('search') && $request->search != '') {
@@ -99,7 +102,7 @@ class ArticleController extends Controller
             $query->where('accessibilite_id', $request->accessibilite_id);
         }
 
-        $articlesFiltrés = $query->latest()->get();
+        $articlesFiltres = $query->latest()->get();
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
@@ -108,7 +111,8 @@ class ArticleController extends Controller
         $populaires = Article::where('en_ligne', true)->orderByDesc('nb_vues')->take(3)->get();
 
         return view('welcome', compact(
-            'articlesFiltrés',
+            'articlesFiltres',
+            'articleUtilisateur',
             'rythmes',
             'accessibilites',
             'recents',
