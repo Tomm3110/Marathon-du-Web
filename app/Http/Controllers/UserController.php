@@ -43,8 +43,31 @@ class UserController extends Controller
         $mesSuivis = $user->suivis()->withCount('suiveurs')->get();
         $mesBrouillons = $user->mesArticles()->where('en_ligne', false)->get();
         $mesLikes = $user->likes;
+        $similarUsers = collect();
+        $favoriteRythme = null;
+        if ($mesLikes->isNotEmpty()) {
+            $rythmeCounts = $mesLikes->pluck('rythme_id')->countBy();
+            if ($rythmeCounts->isNotEmpty()) {
+                $favRythmeId = $rythmeCounts->sortDesc()->keys()->first();
+                $favoriteRythme = \App\Models\Rythme::find($favRythmeId);
+                $similarUsers = User::where('id', '!=', $user->id)
+                    ->whereHas('likes', function($query) use ($favRythmeId) {
+                        $query->where('rythme_id', $favRythmeId);
+                    })
+                    ->inRandomOrder()
+                    ->take(4)
+                    ->get();
+            }
+        }
 
-        return view('user.profile', compact('user', 'mesSuivis', 'mesBrouillons', 'mesLikes'));
+        return view('user.profile', compact(
+            'user',
+            'mesSuivis',
+            'mesBrouillons',
+            'mesLikes',
+            'similarUsers',
+            'favoriteRythme'
+        ));
     }
 
     public function edit(User $user) {
