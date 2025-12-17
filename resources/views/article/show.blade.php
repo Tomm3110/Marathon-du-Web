@@ -19,10 +19,12 @@
     @endif
     
     <h2>Résumé</h2>
+    <audio controls src="{{ asset($article->media)}}"></audio>
     <p>{{ $article->resume }}</p>
     
     <h2>Contenu</h2>
     <p>{{ $article->texte }}</p>
+    
     
     <h2>Caractéristiques</h2>
     <ul>
