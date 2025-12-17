@@ -134,12 +134,14 @@ class ArticleController extends Controller
             'texte' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'media' => 'required|string',
-            'en_ligne' => 'required|boolean',
+            'en_ligne' => 'nullable|boolean',
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
         ]);
 
+        $validatedData['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+        
         if ($request->hasFile('image')) {
             $imageName = time() . '.' . $request->image->extension();
             $request->image->move(public_path('images'), $imageName);
