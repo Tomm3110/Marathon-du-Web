@@ -8,10 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 
 
-Route::get('/', function () {
-    $articles = Article::inRandomOrder()->take(4)->get();
-    return view('welcome', compact('articles'));
-})->name("accueil");
+Route::get('/', [ArticleController::class, 'home'])->name('homepage');
 
 Route::get('/contact', function () {
     return view('contact');
