@@ -8,7 +8,7 @@
     <p><strong>Auteur:</strong> {{ $article->editeur->name }}</p>
     
     @if($article->image)
-        <img src="{{ asset('storage/' . $article->image) }}" width="500">
+        <img src="{{ asset($article->image) }}" width="500">
     @endif
     
     <h2>Résumé</h2>
