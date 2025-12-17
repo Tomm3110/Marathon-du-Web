@@ -8,6 +8,7 @@ use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class ArticleController extends Controller
 {
@@ -186,21 +187,21 @@ class ArticleController extends Controller
     public function exportMarkdown(Article $article) // export article in .md format
     {
         // prepare .md
-        $content = "# {$article->title}\n\n";
+        $content = "# {$article->titre}\n\n";
         $content .= "> Publié le {$article->created_at->format('d/m/Y')} par @{$article->editeur->name}\n";
-        $content .= "> Vues : {$article->views}\n";
-        $content .= "> likes : {$article->like} | dislikes : {$article->dislike}\n\n";
+        $content .= "> Vues : {$article->nb_vues}\n";
+        $content .= "> likes : {$article->likes->where('pivot.nature', 1)->count()} | dislikes : {$article->likes->where('pivot.nature', 0)->count()}\n\n";
         $content .= "## Résumé\n";
-        $content .= "{$article->resume}\n";
+        $content .= "{$article->resume}\n\n";
         $content .= "## Contenu\n";
-        $content .= "{$article->texte}";
+        $content .= "{$article->texte}\n\n";
         $content .= "## Caracteristiques\n";
-        $content .= "> __Rythme :__ {$article->rythme->texte}";
-        $content .= "> __Accessibilité :__ {$article->accessibilite->texte}";
-        $content .= "> __Conclusion :__ {$article->conclusion->texte}";
+        $content .= "> __Rythme :__ {$article->rythme->texte}\n";
+        $content .= "> __Accessibilité :__ {$article->accessibilite->texte}\n";
+        $content .= "> __Conclusion :__ {$article->conclusion->texte}\n";
 
         // prepare filename
-        $fileName = Str::slug($article->title).'.md';
+        $fileName = Str::slug($article->titre).'.md';
 
         // send .md file
         return response($content)
