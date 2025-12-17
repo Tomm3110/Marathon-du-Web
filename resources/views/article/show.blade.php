@@ -1,0 +1,32 @@
+@php use App\Models\Article; 
+@endphp
+@extends("layout.app")
+
+@section('contenu')
+    <h1>{{ $article->titre }}</h1>
+    
+    <p><strong>Auteur:</strong> {{ $article->editeur->name }}</p>
+    
+    @if($article->image)
+        <img src="{{ asset('storage/' . $article->image) }}" width="500">
+    @endif
+    
+    <h2>Résumé</h2>
+    <p>{{ $article->resume }}</p>
+    
+    <h2>Contenu</h2>
+    <p>{{ $article->texte }}</p>
+    
+    <h2>Caractéristiques</h2>
+    <ul>
+        <li>Rythme: {{ $article->rythme->nom ?? 'N/A' }}</li>
+        <li>Accessibilité: {{ $article->accessibilite->niveau ?? 'N/A' }}</li>
+    </ul>
+    
+    <p>Likes: {{ $article->likes->count() }}</p>
+    
+    <h2>Commentaires</h2>
+    @foreach($article->avis as $commentaire)
+        <p><strong>{{ $commentaire->user->name }}</strong>: {{ $commentaire->contenu }}</p>
+    @endforeach
+@endsection
