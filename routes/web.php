@@ -34,5 +34,10 @@ Route::get('/mon-compte', [UserController::class, 'dashboard'])
     ->middleware('auth')
     ->name('user.dashboard');
 
+
 Route::post('/article/{article}/avis', [AvisController::class, 'store'])
 ->name('avis.store');
+
+Route::post('/articles/{article}/like', [ArticleController::class, 'toggleLike'])
+    ->name('article.like')
+    ->middleware('auth');

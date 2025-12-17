@@ -6,7 +6,7 @@ use App\Models\Article;
 use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth; 
+use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
@@ -120,7 +120,6 @@ class ArticleController extends Controller
             'populaires'
         ));
     }
-
     public function edit(Article $article)
     {
         if (Auth::id() !== $article->user_id) {
@@ -157,5 +156,25 @@ class ArticleController extends Controller
         return redirect()->route('article.show', ['article' => $article->id])
                          ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.');
 
+    }
+
+    public function toggleLike(Request $request, Article $article)
+    {
+        $user = Auth::user();
+        $nature = $request->boolean('is_like');
+
+        $existingVote = $article->likes()->where('user_id', $user->id)->first();
+
+        if ($existingVote) {
+            if ((bool)$existingVote->pivot->nature === $nature) {
+                $article->likes()->detach($user->id);
+            } else {
+                $article->likes()->updateExistingPivot($user->id, ['nature' => $nature]);
+            }
+
+        } else {
+            $article->likes()->attach($user->id, ['nature' => $nature]);
+        }
+        return back();
     }
 }

@@ -9,22 +9,31 @@
 @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="{{route('homepage')}}"><img src="{{Vite::asset('resources/images/logo.jpg')}}" alt="Arbre"></a>
-            <a href="{{route('homepage')}}">Accueil</a>
-            <a href="#">Contact</a>
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-circle">
+                <img src="{{ Vite::asset('resources/images/logo.jpg') }}" alt="Logo">
+            </div>
+        </div>
+        
+        <div class="search-bar">
+            <i class='bx bx-search'></i>
+            <input type="text" placeholder="Recherche">
+        </div>
 
+        <nav class="nav-links">
+            <a href="{{ route('homepage') }}" class="nav-link">Accueil</a>
+            <a href="#" class="nav-link custom-bold">Articles</a>
             @auth
-                {{Auth::user()->name}}
+                {{ Auth::user()->name }}
                 <a href="{{route("logout")}}"
                    onclick="document.getElementById('logout').submit(); return false;">Logout</a>
                 <form id="logout" action="{{route("logout")}}" method="post">
                     @csrf
                 </form>
             @else
-                <a href="{{route("login")}}">Login</a>
-                <a href="{{route("register")}}">Register</a>
+                <a href="{{ route('register') }}" class="btn btn-secondary">S'inscrire</a>
+                <a href="{{ route('login') }}" class="btn btn-secondary">S'identifier</a>
             @endauth
         </nav>
     </header>
