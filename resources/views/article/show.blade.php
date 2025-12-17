@@ -83,11 +83,7 @@
 
         @if($article->avis->count() > 0)
             @foreach($article->avis as $commentaire)
-                <div>
-                    <p><strong>{{ $commentaire->user->name }}</strong> - <small>{{ $commentaire->created_at->format('d/m/Y H:i') }}</small></p>
-                    <p>{{ $commentaire->contenu }}</p>
-                    <hr>
-                </div>
+                <x-card-commentaire :commentaire="$commentaire" />
             @endforeach
         @else
             <p>Aucun commentaire pour le moment.</p>
