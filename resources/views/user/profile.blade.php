@@ -7,7 +7,7 @@
                 <h1>Bonjour, {{ $user->name }} 👋</h1>
                 <p>{{ $user->email }}</p>
 
-                <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary btn-sm">
+                <a href="#{{--{{ route('profile.edit') }}--}}" class="btn btn-outline-primary btn-sm">
                     ✏️ Modifier mon profil (Nom, Avatar...)
                 </a>
             </div>

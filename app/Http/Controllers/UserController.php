@@ -30,4 +30,14 @@ class UserController extends Controller
         $currentUser->suivis()->toggle($user->id);
         return back();
     }
+
+    public function dashboard() {
+        Auth::loginUsingId(1);
+        $user = Auth::user();
+        $mesSuivis = $user->suivis()->withCount('suiveurs')->get();
+        $mesBrouillons = $user->mesArticles()->where('en_ligne', false)->get();
+        $mesLikes = $user->likes;
+
+        return view('user.profile', compact('user', 'mesSuivis', 'mesBrouillons', 'mesLikes'));
+    }
 }

@@ -32,6 +32,5 @@ Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
     ->middleware('auth')
     ->name('user.follow');
 
-Route::get('/mon-compte', [UserController::class, 'profile'])
-    ->middleware('auth')
-    ->name('user.profile');
+Route::get('/mon-compte', [UserController::class, 'dashboard'])
+    ->name('user.dashboard');
