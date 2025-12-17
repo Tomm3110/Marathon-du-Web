@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -9,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 class ArticleController extends Controller
 {
     use AuthorizesRequests;
+
     public function show(Article $article)
     {
         $sessionKey = 'viewed_post_' . $article->id;
@@ -31,7 +34,7 @@ class ArticleController extends Controller
     public function create()
     {
         if (!auth()->check()) {
-        return redirect()->route('login')->with('error', 'Vous devez être connecté');
+        return redirect()->route('register')->with('error', 'Vous devez être connecté');
         }
 
         return view('article.create');
@@ -40,7 +43,7 @@ class ArticleController extends Controller
     public function store(Request $request)
     {
         if (!Auth::user()) {
-          abort(403);
+            abort(403);
         }
         $validatedData = $request->validate([
             'titre' => 'required|string|max:255',
@@ -55,10 +58,10 @@ class ArticleController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-        $imageName = time() . '.' . $request->image->extension();
-        $request->image->move(public_path('images'), $imageName);
-        $imagePath = '/images/' . $imageName;
-    }
+            $imageName = time() . '.' . $request->image->extension();
+            $request->image->move(public_path('images'), $imageName);
+            $imagePath = '/images/' . $imageName;
+        }
 
         $article = Article::create([
             'titre' => $validatedData['titre'],
@@ -74,8 +77,87 @@ class ArticleController extends Controller
         ]);
 
         return redirect()->route('article.show', ['article' => $article->id])
+            ->with('success', 'L article "' . $article->titre . '" a été publiée avec succès !');
+    }
+
+    public function home(Request $request)
+    {
+
+        $articleUtilisateur = auth()->user() ? auth()->user()->mesArticles : collect();
+
+        $query = Article::query()->where('en_ligne', true);
+
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('titre', 'like', "%{$search}%")
+                    ->orWhere('resume', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->has('rythme_id') && $request->rythme_id != '') {
+            $query->where('rythme_id', $request->rythme_id);
+        }
+
+        if ($request->has('accessibilite_id') && $request->accessibilite_id != '') {
+            $query->where('accessibilite_id', $request->accessibilite_id);
+        }
+
+        $articlesFiltres = $query->latest()->get();
+
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+
+        $recents = Article::where('en_ligne', true)->latest()->take(3)->get();
+        $populaires = Article::where('en_ligne', true)->orderByDesc('nb_vues')->take(3)->get();
+
+        return view('welcome', compact(
+            'articlesFiltres',
+            'articleUtilisateur',
+            'rythmes',
+            'accessibilites',
+            'recents',
+            'populaires'
+        ));
+    }
+
+    public function edit(Article $article)
+    {
+        if (Auth::id() !== $article->user_id) {
+            abort(403);
+        }
+        return view('article.edit', compact('article'));
+    }
+
+    public function update(Request $request, Article $article)
+    {
+
+        $validatedData = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'media' => 'required|string',
+            'en_ligne' => 'nullable|boolean',
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        $validatedData['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+
+        if ($request->hasFile('image')) {
+            $imageName = time() . '.' . $request->image->extension();
+            $request->image->move(public_path('images'), $imageName);
+            $validatedData['image'] = '/images/' . $imageName;
+        }
+
+        $article->update($validatedData);
+
+        return redirect()->route('article.show', ['article' => $article->id])
+                         ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
                          ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
-    
+
     }
 
     public function activer(Article $article) {

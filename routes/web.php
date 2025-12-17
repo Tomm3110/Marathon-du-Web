@@ -8,10 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 
 
-Route::get('/', function () {
-    $articles = Article::inRandomOrder()->take(4)->get();
-    return view('welcome', compact('articles'));
-})->name("accueil");
+Route::get('/', [ArticleController::class, 'home'])->name('homepage');
 
 Route::get('/contact', function () {
     return view('contact');
@@ -25,9 +22,7 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
-Route::get('/article/create', [ArticleController::class, 'create'])->name("article.create");
-Route::post('/article', [ArticleController::class, 'store'])->name("article.store");
-Route::get('/article/{article}', [ArticleController::class, 'show'])->name("article.show");
+Route::resource('article', ArticleController::class)->except(['index', 'destroy']);
 
 Route::patch('/article/{article}/activer', [ArticleController::class, 'activer'])
     ->middleware("auth")
