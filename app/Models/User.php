@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Rythme;
 
 class User extends Authenticatable
 {
@@ -65,4 +66,24 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Récupère les rythmes basés sur les articles likés (Approche Implicite)
+     */
+    public function rythmesPreferes()
+    {
+        return Rythme::query()
+            ->join('articles', 'rythmes.id', '=', 'articles.rythme_id')
+            ->join('likes', 'articles.id', '=', 'likes.article_id')
+            ->where('likes.user_id', $this->id)
+            ->select('rythmes.*')
+            ->distinct()
+            ->get();
+    }
+
+    public function estSuiviPar($user) {
+        if (!$user) return false;
+        return $this->suiveurs()->where('suiveur_id', $user->id)->exists();
+    }
 }
+
