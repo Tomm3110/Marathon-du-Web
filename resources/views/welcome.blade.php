@@ -4,6 +4,12 @@
 
     <h1>Rechercher un article</h1>
 
+    <div>
+        <a href="{{ route('article.create') }}" title="creer">
+            + créer article
+        </a>
+    </div>
+
     <form action="{{ route('homepage') }}" method="GET">
 
         <label for="search">Mots-clés :</label>
