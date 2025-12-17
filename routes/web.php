@@ -5,12 +5,10 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 
 
-Route::get('/', function () {
-    $articles = Article::inRandomOrder()->take(4)->get();
-    return view('welcome', compact('articles'));
-})->name("accueil");
+Route::get('/', [ArticleController::class, 'home'])->name('homepage');
 
 Route::get('/contact', function () {
     return view('contact');
@@ -31,3 +29,6 @@ Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
     ->middleware('auth')
     ->name('user.follow');
 
+Route::get('/mon-compte', [UserController::class, 'dashboard'])
+    ->middleware('auth')
+    ->name('user.dashboard');
