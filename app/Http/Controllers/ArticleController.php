@@ -9,13 +9,14 @@ class ArticleController extends Controller
 {
     public function show(Article $article)
     {
+        $article->increment('nb_vues');
         $article->load([
             'editeur',
             'avis',
             'likes',
             'accessibilite',
             'conclusion',
-            'rythme'
+            'rythme',
         ]);
         return view('article.show', compact('article'));
     }
