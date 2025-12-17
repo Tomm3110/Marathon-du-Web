@@ -19,8 +19,8 @@
     
     <h2>Caractéristiques</h2>
     <ul>
-        <li>Rythme: {{ $article->rythme->nom ?? 'N/A' }}</li>
-        <li>Accessibilité: {{ $article->accessibilite->niveau ?? 'N/A' }}</li>
+        <li>Rythme: {{ $article->rythme->texte ?? 'N/A' }}</li>
+        <li>Accessibilité: {{ $article->accessibilite->texte ?? 'N/A' }}</li>
     </ul>
     
     <p>Likes: {{ $article->likes->count() }}</p>
