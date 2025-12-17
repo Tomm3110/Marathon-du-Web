@@ -1,5 +1,10 @@
 <div class="container dashboard-container">
-
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
     <div class="profile-header">
         <div class="d-flex align-items-center">
             <img src="{{ $user->avatar }}" alt="Mon Avatar" class="avatar-lg">
@@ -8,7 +13,7 @@
                 <p>{{ $user->email }}</p>
 
                 <a href="#{{--{{ route('profile.edit') }}--}}" class="btn btn-outline-primary btn-sm">
-                    ✏️ Modifier mon profil (Nom, Avatar...)
+                    ️ Modifier mon profil
                 </a>
             </div>
         </div>
@@ -18,7 +23,7 @@
 
     <div class="row">
         <div class="col-md-12 mb-4">
-            <h3>📝 Mes articles en cours de rédaction</h3>
+            <h3>Mes articles en cours de rédaction</h3>
             @if($mesBrouillons->isEmpty())
                 <p class="text-muted">Aucun brouillon. <a href="#">Écrire un article ?</a></p>
             @else
@@ -30,7 +35,15 @@
                                 <br>
                                 <small class="text-muted">Modifié le {{ $article->updated_at->format('d/m/Y') }}</small>
                             </div>
-                            <a href="#" class="btn btn-sm btn-primary">Continuer la rédaction</a>
+                            <a href="#" class="btn btn-sm btn-primary">Modifier</a>
+
+                            <form action="{{ route('article.activer', $article) }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    Activer
+                                </button>
+                            </form>
                         </div>
                     @endforeach
                 </div>
@@ -38,7 +51,7 @@
         </div>
 
         <div class="col-md-6">
-            <h3>❤️ Mes Favoris</h3>
+            <h3>Mes Favoris</h3>
             <div class="card p-3">
                 @if($mesLikes->isEmpty())
                     <p class="text-muted">Vous n'avez pas encore aimé d'articles.</p>
