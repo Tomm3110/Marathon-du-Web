@@ -53,4 +53,13 @@
         @endif
     @endauth
 
+    <div class="accueil">
+        <form action="{{ route('home') }}" method="GET">
+            <button type="submit">
+                Accueil
+            </button>
+        </form>
+    </div>
+
+
 @endsection
