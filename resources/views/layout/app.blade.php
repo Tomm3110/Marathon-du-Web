@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>{{isset($title) ? $title : "Page en cours"}}</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image" href="{{Vite::asset('resources/images/logo.jpg')}}">
 
 @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
 </head>
