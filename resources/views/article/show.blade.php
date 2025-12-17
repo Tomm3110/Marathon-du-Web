@@ -38,7 +38,8 @@
         <p><strong>{{ $commentaire->user->name }}</strong>: {{ $commentaire->contenu }}</p>
     @endforeach
 
-
+    @auth
+        @if(Auth::id() === $article->user_id && !$article->en_ligne)
             <div class="brouillon-alert">
                 <strong>Cet article est un Brouillon.</strong> Vous seul pouvez le voir.
                 <form action="{{ route('article.activer', $article) }}" method="POST">
@@ -49,5 +50,7 @@
                     </button>
                 </form>
             </div>
+        @endif
+    @endauth
 
 @endsection
