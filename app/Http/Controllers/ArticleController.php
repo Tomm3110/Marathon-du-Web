@@ -9,7 +9,12 @@ class ArticleController extends Controller
 {
     public function show(Article $article)
     {
-        $article->increment('nb_vues');
+        $sessionKey = 'viewed_post_' . $article->id;
+
+        if (!session()->has($sessionKey)) {
+            $article->increment('nb_vues');
+            session()->put($sessionKey, true);
+        }
         $article->load([
             'editeur',
             'avis',
