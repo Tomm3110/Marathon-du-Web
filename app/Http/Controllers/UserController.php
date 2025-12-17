@@ -32,7 +32,6 @@ class UserController extends Controller
     }
 
     public function dashboard() {
-        Auth::loginUsingId(1);
         $user = Auth::user();
         $mesSuivis = $user->suivis()->withCount('suiveurs')->get();
         $mesBrouillons = $user->mesArticles()->where('en_ligne', false)->get();
