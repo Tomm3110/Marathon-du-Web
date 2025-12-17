@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 use App\Models\Accessibilite;
 use App\Models\Article;
-
 use App\Models\Rythme;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
+    use AuthorizesRequests;
     public function show(Article $article)
     {
         $sessionKey = 'viewed_post_' . $article->id;
@@ -26,6 +27,55 @@ class ArticleController extends Controller
             'rythme',
         ]);
         return view('article.show', compact('article'));
+    }
+
+    public function create()
+    {
+        if (!auth()->check()) {
+        return redirect()->route('login')->with('error', 'Vous devez être connecté');
+        }
+
+        return view('article.create');
+    }
+
+    public function store(Request $request)
+    {
+        if (!Auth::user()) {
+          abort(403);
+        }
+        $validatedData = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'media' => 'required|string',
+            'en_ligne' => 'required|boolean',
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        if ($request->hasFile('image')) {
+        $imageName = time() . '.' . $request->image->extension();
+        $request->image->move(public_path('images'), $imageName);
+        $imagePath = '/images/' . $imageName;
+    }
+
+        $article = Article::create([
+            'titre' => $validatedData['titre'],
+            'resume' => $validatedData['resume'],
+            'texte' => $validatedData['texte'],
+            'image' => $imagePath ?? null,
+            'media' => $validatedData['media'],
+            'en_ligne' => $validatedData['en_ligne'],
+            'user_id' => auth()->id(),
+            'rythme_id' => $validatedData['rythme_id'],
+            'accessibilite_id' => $validatedData['accessibilite_id'],
+            'conclusion_id' => $validatedData['conclusion_id'],
+        ]);
+
+        return redirect()->route('article.show', ['article' => $article->id])
+                         ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
     }
 
     public function home(Request $request)
@@ -63,5 +113,4 @@ class ArticleController extends Controller
             'recents',
             'populaires'
         ));
-    }
 }
