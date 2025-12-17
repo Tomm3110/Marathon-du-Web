@@ -18,7 +18,7 @@
             <option value="">-- Tous les rythmes --</option>
             @foreach($rythmes as $rythme)
                 <option value="{{ $rythme->id }}" {{ request('rythme_id') == $rythme->id ? 'selected' : '' }}>
-                    {{ $rythme->nom }}
+                    {{ $rythme->texte }}
                 </option>
             @endforeach
         </select>
@@ -28,7 +28,7 @@
             <option value="">-- Toutes --</option>
             @foreach($accessibilites as $access)
                 <option value="{{ $access->id }}" {{ request('accessibilite_id') == $access->id ? 'selected' : '' }}>
-                    {{ $access->nom }}
+                    {{ $access->texte }}
                 </option>
             @endforeach
         </select>
