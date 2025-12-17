@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth; 
 
 class ArticleController extends Controller
 {
@@ -30,7 +31,7 @@ class ArticleController extends Controller
     public function create()
     {
         if (!auth()->check()) {
-        return redirect()->route('login')->with('error', 'Vous devez être connecté');
+        return redirect()->route('register')->with('error', 'Vous devez être connecté');
         }
 
         return view('article.create');
