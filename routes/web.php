@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AvisController;
 
 
 Route::get('/', [ArticleController::class, 'home'])->name('homepage');
@@ -32,6 +33,10 @@ Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
 Route::get('/mon-compte', [UserController::class, 'dashboard'])
     ->middleware('auth')
     ->name('user.dashboard');
+
+
+Route::post('/article/{article}/avis', [AvisController::class, 'store'])
+->name('avis.store');
 
 Route::post('/articles/{article}/like', [ArticleController::class, 'toggleLike'])
     ->name('article.like')
