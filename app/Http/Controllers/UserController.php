@@ -18,7 +18,12 @@ class UserController extends Controller
 
         $jeLeSuis = $user->estSuiviPar(Auth::user());
 
-        return view('user.user', compact('user', 'rythmesPreferes', 'jeLeSuis'));
+        $articlesPublies = $user->mesArticles()
+            ->where('en_ligne', true)
+            ->latest()
+            ->get();
+
+        return view('user.user', compact('user', 'rythmesPreferes', 'jeLeSuis', 'articlesPublies'));
     }
 
     public function toggleFollow(User $user)
