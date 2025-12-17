@@ -9,16 +9,7 @@
             <span><strong>{{ $user->suivis_count }}</strong> Abonnements</span>
         </div>
 
-        @auth
-            @if(Auth::id() !== $user->id)
-                <form action="{{ route('user.follow', $user) }}" method="POST" style="margin-top: 10px;">
-                    @csrf
-                    <button type="submit" class="btn {{ $jeLeSuis ? 'btn-secondary' : 'btn-primary' }}">
-                        {{ $jeLeSuis ? 'Ne plus suivre' : 'Suivre' }}
-                    </button>
-                </form>
-            @endif
-        @endauth
+        <x-card-button-follow :user="$user" />
     </div>
 
     <hr>
