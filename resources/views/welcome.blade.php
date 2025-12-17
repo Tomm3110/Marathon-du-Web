@@ -1,7 +1,6 @@
 @extends('layout.app')
 
 @section('contenu')
-    <!-- Title -->
     <h1 class="main-title">Accueil</h1>
 
     <div>
@@ -11,7 +10,6 @@
     </div>
 
     <form action="{{ route('homepage') }}" method="GET">
-
         <label for="search">Mots-clés :</label>
         <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Ex: Titre, résumé...">
 
@@ -42,7 +40,6 @@
                 [X] Effacer les filtres
             </a>
         @endif
-
     </form>
 
     <hr>
@@ -58,69 +55,89 @@
                 <x-card-article :article="$article" />
             @endforeach
         @endif
+
     @else
-        <!-- Content Grid -->
-        <div class="content-grid">
+        @if ($recents->isNotEmpty())
 
-            <!-- Main Featured Article -->
-            <section class="featured-section">
-                <div class="section-header">
-                    <span class="line"></span>
-                    <h2>Article a la une</h2>
-                </div>
+            <div class="content-grid">
 
-                <article class="featured-article">
-                    <x-card-article :article="$recents[0]" /> {{-- first most viewed article --}}
-                </article>
-            </section>
+                <section class="featured-section">
+                    <div class="section-header">
+                        <span class="line"></span>
+                        <h2>Article à la une</h2>
+                    </div>
 
-            <!-- Sidebar -->
-            <aside class="sidebar-section">
-                <div class="section-header">
-                    <span class="line"></span>
-                    <h2>À lire aussi</h2>
-                </div>
+                    <article class="featured-article">
+                        {{-- On utilise first() c'est plus propre que [0] --}}
+                        <x-card-article :article="$recents->first()" />
+                    </article>
+                </section>
 
-                <div class="sidebar-articles">
-                    @foreach ($recents->slice(1) as $article)
-                        {{-- all articles from the second  --}}
-                        <x-card-article :article="$article" />
-                    @endforeach
-                </div>
-            </aside>
-        </div>
+                <aside class="sidebar-section">
+                    <div class="section-header">
+                        <span class="line"></span>
+                        <h2>À lire aussi</h2>
+                    </div>
 
-        <!-- Most Viewed Section -->
-        <section class="most-viewed-section">
-            <div class="section-header">
-                <span class="line"></span>
-                <h2>Les plus vus</h2>
+                    <div class="sidebar-articles">
+                        {{-- VÉRIFICATION : On regarde s'il y a plus d'1 article (donc s'il y a des articles pour la sidebar) --}}
+                        @if ($recents->count() > 1)
+                            @foreach ($recents->slice(1) as $article)
+                                <x-card-article :article="$article" />
+                            @endforeach
+                        @else
+                            <p>Pas d'autres articles récents pour le moment.</p>
+                        @endif
+                    </div>
+                </aside>
             </div>
 
-            <div class="most-viewed-grid">
+        @else
+            <p>Aucun article n'a encore été publié sur le site.</p>
+        @endif
 
-
-                @foreach ($populaires as $article)
-                    <x-card-article :article="$article" />
-                @endforeach
-            </div>
-        </section>
-
-        @auth
+        {{-- VÉRIFICATION : On affiche la section seulement s'il y a des articles populaires --}}
+        @if ($populaires->isNotEmpty())
             <section class="most-viewed-section">
                 <div class="section-header">
                     <span class="line"></span>
-                    <h2>Vos articles</h2>
+                    <h2>Les plus vus</h2>
                 </div>
 
                 <div class="most-viewed-grid">
-
-
-                    @foreach ($articleUtilisateur as $article)
+                    @foreach ($populaires as $article)
                         <x-card-article :article="$article" />
                     @endforeach
                 </div>
             </section>
+        @endif
+
+        @auth
+            {{-- VÉRIFICATION : On affiche la section seulement si l'utilisateur a des articles --}}
+            @if ($articleUtilisateur->isNotEmpty())
+                <section class="most-viewed-section">
+                    <div class="section-header">
+                        <span class="line"></span>
+                        <h2>Vos articles</h2>
+                    </div>
+
+                    <div class="most-viewed-grid">
+                        @foreach ($articleUtilisateur as $article)
+                            <x-card-article :article="$article" />
+                        @endforeach
+                    </div>
+                </section>
+            @else
+                {{-- Optionnel : Message si l'utilisateur n'a rien posté --}}
+                <section class="most-viewed-section">
+                    <div class="section-header">
+                        <span class="line"></span>
+                        <h2>Vos articles</h2>
+                    </div>
+                    <p>Vous n'avez pas encore publié d'articles.</p>
+                </section>
+            @endif
         @endauth
+
     @endif
 @endsection
