@@ -3,6 +3,12 @@
 @extends("layout.app")
 
 @section('contenu')
+    @if(session('success'))
+        <div>
+            ✅ {{ session('success') }}
+        </div>
+    @endif
+
     <h1>{{ $article->titre }}</h1>
     
     <p><strong>Auteur:</strong> {{ $article->editeur->name }}</p>
@@ -31,4 +37,17 @@
     @foreach($article->avis as $commentaire)
         <p><strong>{{ $commentaire->user->name }}</strong>: {{ $commentaire->contenu }}</p>
     @endforeach
+
+
+            <div class="brouillon-alert">
+                <strong>Cet article est un Brouillon.</strong> Vous seul pouvez le voir.
+                <form action="{{ route('article.activer', $article) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit">
+                        Publier maintenant
+                    </button>
+                </form>
+            </div>
+
 @endsection
