@@ -1,15 +1,8 @@
-@props(['article'])
-
-@php
-    $user = auth()->user();
-    $currentUser = $user ? $article->likes->where('id', $user->id)->first() : null;
-    $voteValue = $currentUser ? $currentUser->pivot->nature : null;
-@endphp
-<div>
+<div class="like-card">
     <h3>Avez-vous aimé cet article ?</h3>
 
     @auth
-        <div>
+        <div class="vote-actions">
             <form action="{{ route('article.like', $article) }}" method="POST">
                 @csrf
                 <input type="hidden" name="is_like" value="1">
@@ -31,20 +24,11 @@
             </form>
         </div>
     @else
-        <div style="margin-bottom: 15px;">
-            <p>Connectez-vous pour donner votre avis.</p>
-            <a href="{{ route('login') }}">
-                Se connecter
-            </a>
-        </div>
+        <p>Connectez-vous pour voter.</p>
     @endauth
 
-    <div>
-        <div>
-            <strong>{{ $article->likes->where('pivot.nature', 1)->count() }}</strong> J'aime
-        </div>
-        <div>
-            <strong>{{ $article->likes->where('pivot.nature', 0)->count() }}</strong> J'aime pas
-        </div>
+    <div class="vote-counts">
+        <div><strong>{{ $likesCount }}</strong> J'aime</div>
+        <div><strong>{{ $dislikesCount }}</strong> J'aime pas</div>
     </div>
 </div>
