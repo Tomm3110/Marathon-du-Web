@@ -48,6 +48,7 @@
         
         <div>
             <label for="en_ligne">En ligne:</label>
+            <input type="hidden" name="en_ligne" value="0">
             <input type="checkbox" name="en_ligne" id="en_ligne" value="1" {{ old('en_ligne') ? 'checked' : '' }}>
             @error('en_ligne')
                 <p>{{ $message }}</p>
