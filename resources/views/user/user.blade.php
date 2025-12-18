@@ -31,7 +31,7 @@
         <hr>
 
         <section>
-            <h3>Ses articles publiés</h3>
+            <h3>Articles publiés</h3>
             <div>
                 @forelse($articlesPublies as $article)
                     <div>

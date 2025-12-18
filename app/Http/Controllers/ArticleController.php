@@ -6,6 +6,7 @@ use App\Models\Accessibilite;
 use App\Models\Article;
 use App\Models\Film;
 use App\Models\Rythme;
+use App\Models\Conclusion;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -57,7 +58,7 @@ class ArticleController extends Controller
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
             'texte' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'media' => 'required|string',
             'en_ligne' => 'required|boolean',
             'rythme_id' => 'required|exists:rythmes,id',
@@ -69,9 +70,7 @@ class ArticleController extends Controller
             $imageName = time().'.'.$request->image->extension();
             $request->image->move(public_path('images'), $imageName);
             $imagePath = '/images/' . $imageName;
-        }else {
-        $imagePath = '/storage/images/surfer.jpg';
-    }
+        }
 
         $article = Article::create([
             'titre' => $validatedData['titre'],
@@ -86,8 +85,14 @@ class ArticleController extends Controller
             'conclusion_id' => $validatedData['conclusion_id'],
         ]);
 
+        if ($article->en_ligne) {
+            $message = 'L\'article "' . $article->titre . '" a été publié avec succès !';
+        } else {
+            $message = 'Votre brouillon "' . $article->titre . '" a été sauvegardé. Vous pourrez le publier plus tard.';
+        }
+
         return redirect()->route('article.show', ['article' => $article->id])
-            ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
+            ->with('success', $message);
     }
 
     public function home(Request $request)
@@ -113,10 +118,15 @@ class ArticleController extends Controller
             $query->where('accessibilite_id', $request->accessibilite_id);
         }
 
+        if ($request->has('conclusion_id') && $request->conclusion_id != '') {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
+
         $articlesFiltres = $query->latest()->get();
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
 
         $recents = Article::where('en_ligne', true)->latest()->take(3)->get();
         $populaires = Article::where('en_ligne', true)->orderByDesc('nb_vues')->take(3)->get();
@@ -126,6 +136,7 @@ class ArticleController extends Controller
             'articleUtilisateur',
             'rythmes',
             'accessibilites',
+            'conclusions',
             'recents',
             'populaires'
         ));
@@ -168,10 +179,15 @@ class ArticleController extends Controller
 
         $article->update($validatedData);
 
+        if ($article->en_ligne) {
+            $message = 'L\'article a été mis à jour et est en ligne.';
+        } else {
+            $message = 'Les modifications du brouillon ont été enregistrées.';
+        }
+
         return redirect()->route('article.show', ['article' => $article->id])
             ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
-            ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
-
+            ->with('success', $message);
     }
 
     public function destroy($id) {

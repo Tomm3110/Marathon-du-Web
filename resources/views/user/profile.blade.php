@@ -11,7 +11,7 @@
             <div>
                 <img src="{{ $user->avatar }}" alt="Mon Avatar">
                 <div>
-                    <h1>Bonjour, {{ $user->name }} 👋</h1>
+                    <h1>{{ $user->name }}</h1>
                     <p>{{ $user->email }}</p>
 
                     <a href="{{ route('user.edit', $user) }}">
@@ -22,6 +22,8 @@
         </div>
 
         <hr>
+
+            <x-stat-badge :user="$user" :articlesPublies="$articlesPublies"></x-stat-badge>
 
         <div>
             <div>
@@ -37,7 +39,7 @@
                                     <br>
                                     <small>Modifié le {{ $article->updated_at->format('d/m/Y') }}</small>
                                 </div>
-                                <a href="#" class="btn btn-sm btn-primary">Modifier</a>
+                                <a href="{{route('article.edit')}}" class="btn btn-sm btn-primary">Modifier</a>
 
                                 <form action="{{ route('article.activer', $article) }}" method="POST">
                                     @csrf
@@ -52,6 +54,47 @@
                 @endif
             </div>
 
+        <section>
+            <h3>Articles publiés</h3>
+            <div class="grid">
+                @forelse($articlesPublies as $article)
+                    <div class="card">
+                        @if($article->image)
+                            <a href="{{ route('article.show', $article) }}">
+                                <img src="{{ asset($article->image) }}"
+                                     alt="{{ $article->titre }}">
+                            </a>
+                        @endif
+                        <div class="card-body">
+                            <h5>
+                                <a href="{{ route('article.show', $article) }}">
+                                    {{ $article->titre }}
+                                </a>
+                            </h5>
+                            <small class="text-muted">Publié le {{ $article->updated_at->format('d/m/Y') }}</small>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-muted">Vous n'avez publié aucun article pour le moment.</p>
+                @endforelse
+            </div>
+
+        <div class="col-md-6">
+            <h3>Mes Favoris</h3>
+            <div class="card p-3">
+                @if($mesLikes->isEmpty())
+                    <p class="text-muted">Vous n'avez pas encore aimé d'articles.</p>
+                @else
+                    <ul class="list-unstyled">
+                        @foreach($mesLikes as $like)
+                            <li class="mb-2">
+                                <a href="#">{{ $like->titre }}</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+        </div>
             <div>
                 <h3>Mes Favoris</h3>
                 <div>
