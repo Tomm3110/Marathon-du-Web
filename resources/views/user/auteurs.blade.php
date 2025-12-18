@@ -48,7 +48,7 @@
         </button>
 
         @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
-            <a href="{{ route('homepage') }}" title="Réinitialiser">
+            <a href="{{ route('auteurs') }}" title="Reinitialiser">
                 [X] Effacer les filtres
             </a>
         @endif
