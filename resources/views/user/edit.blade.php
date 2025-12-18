@@ -55,7 +55,7 @@
             </div>
 
             <button type="submit">Enregistrer les modifications</button>
-            <a href="{{ route('user.show', $user) }}">Annuler</a>
+            <a href="{{ route('user.dashboard') }}">Annuler</a>
         </form>
     </div>
 @endsection
