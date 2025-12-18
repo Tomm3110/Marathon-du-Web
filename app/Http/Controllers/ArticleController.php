@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Film;
 use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
@@ -171,6 +172,12 @@ class ArticleController extends Controller
             ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
             ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
 
+    }
+
+    public function destroy($id) {
+        $article = Article::findOrFail($id);
+        $article->delete();
+        return redirect()->route('homepage')->with('success', 'Article supprimé');
     }
 
     public function toggleLike(Request $request, Article $article)
