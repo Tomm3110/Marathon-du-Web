@@ -12,6 +12,10 @@
 
     <h1>{{ $article->titre }}</h1>
     
+    @if($article->created_at != $article->updated_at)
+        <p><strong>Dernière modification:</strong> {{ $article->updated_at->format('d/m/Y H:i') }}</p>
+    @endif
+
     <p><strong>Auteur:</strong> {{ $article->editeur->name }}</p>
     
     @if($article->image)
@@ -19,10 +23,12 @@
     @endif
     
     <h2>Résumé</h2>
+    <audio controls src="{{ asset($article->media)}}"></audio>
     <p>{{ $article->resume }}</p>
     
     <h2>Contenu</h2>
     <p>{{ $article->texte }}</p>
+    
     
     <h2>Caractéristiques</h2>
     <ul>
@@ -34,6 +40,49 @@
 
     <p>Lu {{ $article->nb_vues }} fois</p>
 
+    
+    <section>
+        <h3>Avez-vous aimé cet article ?</h3>
+
+        @auth
+            @php
+                $currentUser = $article->likes->where('id', Auth::id())->first();
+                $voteValue = $currentUser ? $currentUser->pivot->nature : null;
+            @endphp
+            <div>
+                <form action="{{ route('article.like', $article) }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="is_like" value="1">
+                    <button type="submit"
+                            style="padding: 10px; cursor: pointer;
+                    {{ $voteValue === 1 ? 'background-color: #4CAF50; color: white;' : 'background-color: #f0f0f0;' }}">
+                        👍 J'aime
+                    </button>
+                </form>
+                <form action="{{ route('article.like', $article) }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="is_like" value="0">
+                    <button type="submit"
+                            style="padding: 10px; cursor: pointer;
+                    {{ $voteValue === 0 ? 'background-color: #f44336; color: white;' : 'background-color: #f0f0f0;' }}">
+                        👎 J'aime pas
+                    </button>
+                </form>
+            </div>
+
+        @else
+            <p><a href="{{ route('login') }}">Connectez-vous</a> pour voter.</p>
+        @endauth
+
+        <p>Likes : {{ $article->likes->where('pivot.nature', 1)->count() }}</p>
+        <p>Dislikes : {{ $article->likes->where('pivot.nature', 0)->count() }}</p>
+
+    </section>
+
+    <a href="{{ route('article.export', $article) }}">
+        💾 Exporter en .md
+    </a>
+
     <x-card-button-like :article="$article" />
 
     <section>
@@ -41,11 +90,7 @@
 
         @if($article->avis->count() > 0)
             @foreach($article->avis as $commentaire)
-                <div>
-                    <p><strong>{{ $commentaire->user->name }}</strong> - <small>{{ $commentaire->created_at->format('d/m/Y H:i') }}</small></p>
-                    <p>{{ $commentaire->contenu }}</p>
-                    <hr>
-                </div>
+                <x-card-commentaire :commentaire="$commentaire" />
             @endforeach
         @else
             <p>Aucun commentaire pour le moment.</p>
