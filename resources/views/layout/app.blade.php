@@ -20,7 +20,6 @@
 
         <nav class="nav-links">
             <a href="{{ route('homepage') }}" class="nav-link">Accueil</a>
-            <a href="{{route('user.dashboard')}}" class="nav-link">Mon Profil</a>
             @auth
                 {{ Auth::user()->name }}
                 <a href="{{route("logout")}}"
@@ -28,6 +27,7 @@
                 <form id="logout" action="{{route("logout")}}" method="post">
                     @csrf
                 </form>
+                <a href="{{route('user.dashboard')}}" class="nav-link"><img src="{{ Vite::asset('resources/images/no-profile-picture.png') }}" alt="profile"></a>
             @else
                 <a href="{{ route('register') }}" class="btn btn-secondary">S'inscrire</a>
                 <a href="{{ route('login') }}" class="btn btn-secondary">S'identifier</a>
