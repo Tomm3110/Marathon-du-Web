@@ -40,6 +40,10 @@ class UserController extends Controller
 
     public function dashboard() {
         $user = Auth::user();
+        $user->loadCount(['suivis', 'suiveurs']);
+        $articlesPublies = $user->mesArticles()
+            ->where('en_ligne', true)
+            ->get();
         $mesSuivis = $user->suivis()->withCount('suiveurs')->get();
         $mesBrouillons = $user->mesArticles()->where('en_ligne', false)->get();
         $mesLikes = $user->likes;
@@ -62,6 +66,7 @@ class UserController extends Controller
 
         return view('user.profile', compact(
             'user',
+            'articlesPublies',
             'mesSuivis',
             'mesBrouillons',
             'mesLikes',
