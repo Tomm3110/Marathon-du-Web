@@ -6,7 +6,7 @@
 
 <div>
 	@foreach($users as $auteur)
-		<h2>{{ "@".$auteur->name }}</h2>
+		<h2>{{ "@".$auteur->name }}</h2> {{-- TODO : add a user component instead of @username --}}
 		<div>
 			@foreach($auteur->mesArticles as $article)
 				<x-card-article :article="$article"/>
