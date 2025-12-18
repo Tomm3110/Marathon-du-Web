@@ -159,7 +159,6 @@ class ArticleController extends Controller
         $article->update($validatedData);
 
         return redirect()->route('article.show', ['article' => $article->id])
-            ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.');
             ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
             ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
 
@@ -209,6 +208,7 @@ class ArticleController extends Controller
         return response($content)
             ->header('Content-Type', 'text/markdown')
             ->header('Content-Disposition', "attachment; filename=\"{$fileName}\"");
+    }
 
     public function activer(Article $article) {
         $article->en_ligne = true;
