@@ -4,9 +4,12 @@
 @extends("layout.app")
 
 @section('contenu')
+
+<article class="article-detail">
+    
     @if(session('success'))
-        <div>
-            ✅ {{ session('success') }}
+        <div class="success-alert">
+            <span>{{ session('success') }}</span>
         </div>
     @endif
 
@@ -79,15 +82,16 @@
         @endauth
     </section>
 
-
     @auth
         @if(Auth::id() === $article->user_id && !$article->en_ligne)
-            <div class="brouillon-alert">
-                <strong>Cet article est un Brouillon.</strong> Vous seul pouvez le voir.
+            <div class="draft-alert">
+                <div class="draft-content">
+                    <strong>Cet article est un Brouillon.</strong> Vous seul pouvez le voir.
+                </div>
                 <form action="{{ route('article.activer', $article) }}" method="POST">
                     @csrf
                     @method('PATCH')
-                    <button type="submit">
+                    <button type="submit" class="btn-publish">
                         Publier maintenant
                     </button>
                 </form>
@@ -95,11 +99,12 @@
         @endif
     @endauth
 
-    <div class="accueil">
-        <form action="{{ route('homepage') }}" method="GET">
+   <div class="accueil">
+        <form action="{{ url()->previous() }}" method="GET">
             <button type="submit">
-                Accueil
+                Retour
             </button>
         </form>
     </div>
+
 @endsection

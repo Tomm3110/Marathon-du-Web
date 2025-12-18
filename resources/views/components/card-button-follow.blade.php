@@ -6,9 +6,9 @@
             @csrf
             
             @if(auth()->user()->suivis->contains($user->id))
-                <button type="submit">Ne plus suivre</button>
+                <button type="submit" class="btn-follow-premium is-following">Ne plus suivre</button>
             @else
-                <button type="submit">Suivre</button>
+                <button type="submit" class="btn-follow-premium">Suivre</button>
             @endif
         </form>
     @endif
