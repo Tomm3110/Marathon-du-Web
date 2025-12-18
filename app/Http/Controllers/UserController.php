@@ -109,4 +109,15 @@ class UserController extends Controller
 
         return redirect()->route('user.dashboard', $user)->with('success', 'Profil mis à jour avec succès !');
     }
+
+    public function auteurs()
+    {
+        $users = User::whereHas('mesArticles', function ($query) {
+            $query->where('en_ligne', true);
+        })->with(['mesArticles' => function ($query) {
+            $query->where('en_ligne', true);
+        }])->get();
+
+        return view('user.auteurs', compact('users'));
+    }
 }
