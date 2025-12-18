@@ -20,14 +20,11 @@
             </div>
         </a>
         
-        <div class="search-bar">
-            <i class='bx bx-search'></i>
-            <input type="text" placeholder="Recherche">
         </div>
 
         <nav class="nav-links">
             <a href="{{ route('homepage') }}" class="nav-link">Accueil</a>
-            <a href="#" class="nav-link custom-bold">Articles</a>
+            <a href="{{route('user.dashboard')}}" class="nav-link">Mon Profil</a>
             @auth
                 {{ Auth::user()->name }}
                 <a href="{{route("logout")}}"
