@@ -35,11 +35,8 @@
     @if($article->image)
         <img src="{{ asset($article->image) }}" width="500">
     @endif
-    
-    <h2>Résumé</h2>
     <audio controls src="{{ asset($article->media)}}"></audio>
-    <p>{{ $article->resume }}</p>
-    
+
     <h2>Contenu</h2>
     <p>{{ $article->texte }}</p>
     
