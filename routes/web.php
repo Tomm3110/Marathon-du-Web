@@ -19,7 +19,7 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
-Route::resource('article', ArticleController::class)->except(['index', 'destroy']);
+Route::resource('article', ArticleController::class)->except(['index']);
 
 Route::patch('/article/{article}/activer', [ArticleController::class, 'activer'])
     ->middleware("auth")
