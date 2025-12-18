@@ -57,7 +57,7 @@ class ArticleController extends Controller
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
             'texte' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'media' => 'required|string',
             'en_ligne' => 'required|boolean',
             'rythme_id' => 'required|exists:rythmes,id',
@@ -69,9 +69,7 @@ class ArticleController extends Controller
             $imageName = time().'.'.$request->image->extension();
             $request->image->move(public_path('images'), $imageName);
             $imagePath = '/images/' . $imageName;
-        }else {
-        $imagePath = '/storage/images/surfer.jpg';
-    }
+        }
 
         $article = Article::create([
             'titre' => $validatedData['titre'],
