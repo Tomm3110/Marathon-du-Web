@@ -40,8 +40,7 @@
 
     <p>Lu {{ $article->nb_vues }} fois</p>
 
-
-
+    
     <section>
         <h3>Avez-vous aimé cet article ?</h3>
 
@@ -80,7 +79,11 @@
 
     </section>
 
+    <a href="{{ route('article.export', $article) }}">
+        💾 Exporter en .md
+    </a>
 
+    <x-card-button-like :article="$article" />
 
     <section>
         <h2>Commentaires</h2>
@@ -138,6 +141,4 @@
             </button>
         </form>
     </div>
-
-
 @endsection

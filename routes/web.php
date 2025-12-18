@@ -34,6 +34,11 @@ Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
     ->middleware('auth')
     ->name('user.follow');
 
+Route::middleware('auth')->group(function () {
+    Route::get('profil/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('profil/{user}', [UserController::class, 'update'])->name('user.update');
+});
+
 Route::get('/mon-compte', [UserController::class, 'dashboard'])
     ->middleware('auth')
     ->name('user.dashboard');
@@ -45,3 +50,5 @@ Route::post('/article/{article}/avis', [AvisController::class, 'store'])
 Route::post('/articles/{article}/like', [ArticleController::class, 'toggleLike'])
     ->name('article.like')
     ->middleware('auth');
+
+Route::get('/article/{article}/export', [ArticleController::class, 'exportMarkdown'])->name('article.export');
