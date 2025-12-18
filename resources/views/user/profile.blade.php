@@ -79,23 +79,6 @@
             </div>
         </div>
             <div>
-                <h3>Mes Favoris</h3>
-                <div>
-                    @if($mesLikes->isEmpty())
-                        <p>Vous n'avez pas encore aimé d'articles.</p>
-                    @else
-                        <ul>
-                            @foreach($mesLikes as $like)
-                                <li class="mb-2">
-                                    <a href="{{ route('article.show', $like) }}">{{ $like->titre }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </div>
-            </div>
-
-            <div>
                 <h3>Je suis ces créateurs</h3>
                 <div>
                     @if($mesSuivis->isEmpty())

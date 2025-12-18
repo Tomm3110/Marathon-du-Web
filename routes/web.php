@@ -15,11 +15,7 @@ Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
 
-Route::get('/home', function () {
-    return redirect('/');
-})->name("home");
-
-Route::resource('article', ArticleController::class)->except(['index']);
+Route::resource('article', ArticleController::class)->except(['index', 'destroy']);
 
 Route::patch('/article/{article}/activer', [ArticleController::class, 'activer'])
     ->middleware("auth")
