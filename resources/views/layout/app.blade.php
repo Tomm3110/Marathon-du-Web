@@ -24,7 +24,8 @@
 
         <nav class="nav-links">
             <a href="{{ route('homepage') }}" class="nav-link">Accueil</a>
-            @auth
+            <a href="{{ route('contact') }}" class="nav-link">Contact</a>
+        @auth
                 {{ Auth::user()->name }}
                 <a href="{{route("logout")}}"
                    onclick="document.getElementById('logout').submit(); return false;">Logout</a>
@@ -90,7 +91,9 @@
                     <div class="footer-column">
                         <h4 class="footer-title">Navigation</h4>
                         <ul class="footer-list">
-                            <li><a href="#" class="footer-link">Accueil</a></li>
+                            <li><a href="{{ route("homepage") }}" class="footer-link">Accueil</a></li>
+                            <li><a href="{{ route("contact") }}" class="footer-link">Contact</a></li>
+                            <li><a href="{{ route("user.dashboard") }}" class="footer-link">Profile</a></li>
                         </ul>
                     </div>
                 </div>
