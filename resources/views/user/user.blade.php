@@ -10,9 +10,15 @@
                 <h1>{{ $user->name }}</h1>
                 <p>Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
 
-                <div style="margin: 15px 0; color: var(--color-medium-gray);">
-                    <span style="color: #fff; font-weight: 700;">{{ $user->suiveurs_count }}</span> Abonnés |
-                    <span style="color: #fff; font-weight: 700;">{{ $user->suivis_count }}</span> Abonnements
+                <div style="margin: 15px 0; display: flex; gap: 20px;">
+                    <div style="text-align: center;">
+                        <span style="display: block; font-size: 1.2rem; font-weight: 800; color: #fff;">{{ $user->suiveurs_count }}</span>
+                        <span style="font-size: 0.7rem; color: var(--color-gray); text-transform: uppercase;">Abonnés</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <span style="display: block; font-size: 1.2rem; font-weight: 800; color: #fff;">{{ $user->suivis_count }}</span>
+                        <span style="font-size: 0.7rem; color: var(--color-gray); text-transform: uppercase;">Abonnements</span>
+                    </div>
                 </div>
 
                 <div class="profile-actions" style="margin-top: 20px;">
@@ -21,42 +27,28 @@
             </div>
         </div>
 
-        <hr>
-
-        <section>
-            <h3>Ses Ambiances (basées sur ses likes) 🎵</h3>
-            <div>
-                @forelse($rythmesPreferes as $rythme)
-                    <span>{{ $rythme->texte }}</span>
-                @empty
-                    <p>Cet utilisateur n'a pas encore aimé assez d'articles pour définir son style.</p>
-                @endforelse
-            </div>
-        </section>
-
-        <hr>
-
-        <section class="glass-card">
-            <h3>Articles publiés</h3>
-            <div class="grid">
-                @forelse($articlesPublies as $article)
-                    <a href="{{route('article.show', $article)}}">
-                        <x-card-article :article="$article" :showMeta="false"/>
-                    </a>
-                @empty
-                    <p class="text-muted">Vous n'avez publié aucun article pour le moment.</p>
-                @endforelse
+        <div class="account-sections-grid">
+            {{-- Left column : Published articles --}}
+            <div class="glass-card">
+                <h3 class="account-section-title">Articles publiés</h3>
+                @if($articlesPublies->isEmpty())
+                    <p style="color: var(--color-gray);">Cet utilisateur n'a pas encore publié d'article.</p>
+                @else
+                    <div class="search-results-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                        @foreach($articlesPublies as $article)
+                            <x-card-article :article="$article" :showMeta="false"/>
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
             {{-- Right column : Ambiances & Likes --}}
             <div style="display: flex; flex-direction: column; gap: 30px;">
                 <div class="glass-card">
-                    <h3 class="account-section-title">
-                        Ambiances favorites
-                    </h3>
+                    <h3 class="account-section-title">Ses Ambiances</h3>
                     <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                         @forelse($rythmesPreferes as $rythme)
-                            <span style="padding: 6px 12px; background: rgba(255, 255, 255, 0.1); border-radius: 20px; font-size: 0.9rem;">
+                            <span style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; font-size: 0.85rem; color: #fff; font-weight: 600;">
                                 {{ $rythme->texte }}
                             </span>
                         @empty
@@ -66,14 +58,12 @@
                 </div>
 
                 <div class="glass-card">
-                    <h3 class="account-section-title">
-                        Articles aimés
-                    </h3>
+                    <h3 class="account-section-title">Articles aimés</h3>
                     @if($user->likes->isEmpty())
                         <p style="color: var(--color-gray);">Aucun like pour le moment.</p>
                     @else
                         <ul class="list-premium">
-                            @foreach($user->likes as $article)
+                            @foreach($user->likes->take(10) as $article)
                                 <li class="list-item-premium">
                                     <a href="{{ route('article.show', $article) }}">{{ $article->titre }}</a>
                                 </li>
