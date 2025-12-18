@@ -85,8 +85,14 @@ class ArticleController extends Controller
             'conclusion_id' => $validatedData['conclusion_id'],
         ]);
 
+        if ($article->en_ligne) {
+            $message = 'L\'article "' . $article->titre . '" a été publié avec succès !';
+        } else {
+            $message = 'Votre brouillon "' . $article->titre . '" a été sauvegardé. Vous pourrez le publier plus tard.';
+        }
+
         return redirect()->route('article.show', ['article' => $article->id])
-            ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
+            ->with('success', $message);
     }
 
     public function home(Request $request)
@@ -167,10 +173,15 @@ class ArticleController extends Controller
 
         $article->update($validatedData);
 
+        if ($article->en_ligne) {
+            $message = 'L\'article a été mis à jour et est en ligne.';
+        } else {
+            $message = 'Les modifications du brouillon ont été enregistrées.';
+        }
+
         return redirect()->route('article.show', ['article' => $article->id])
             ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
-            ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
-
+            ->with('success', $message);
     }
 
     public function toggleLike(Request $request, Article $article)
