@@ -1,7 +1,9 @@
 @props(['article', 'showMeta' => true])
 
 <article class="grid-article">
-    <h4>{{ $article->titre }}</h4>
+    <a href="{{ route('article.show', $article) }}">
+        <h4>{{ $article->titre }}</h4>
+    </a>
     @if($showMeta)
         <div class="article-meta-small">
             Par <a href="{{ route('user.show', $article->editeur) }}">
@@ -12,7 +14,9 @@
     @endif
     @if ($article->image)
         <div class="grid-image">
-            <img src="{{ asset($article->image) }}" alt="Disco">
+            <a href="{{ route('article.show', $article) }}">
+                <img src="{{ asset($article->image) }}" alt="Disco">
+            </a>
         </div>
     @endif
 
@@ -28,6 +32,9 @@
             </form>
         @endif
     @endif
-    <p class="sidebar-excerpt"> {{ $article->resume }}</p>
-    <a href="{{ route('article.show', $article->id) }}" class="read-more-small">Lire la suite ➝</a>
+
+    @if($showMeta)
+        <p class="sidebar-excerpt"> {{ $article->resume }}</p>
+        <a href="{{ route('article.show', $article->id) }}" class="read-more-small">Lire la suite ➝</a>
+    @endif
 </article>
