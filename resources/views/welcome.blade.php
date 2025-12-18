@@ -35,9 +35,8 @@
             @endforeach
         </select>
 
-        <label for="conclusion">Conclusion :</label>
         <select name="conclusion_id" id="conclusion">
-            <option value="">-- Toutes --</option>
+            <option value="">Conclusion</option>
             @foreach ($conclusions as $opt)
                 <option value="{{ $opt->id }}" {{ request('conclusion_id') == $opt->id ? 'selected' : '' }}>
                     {{ $opt->texte }}

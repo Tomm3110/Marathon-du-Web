@@ -35,23 +35,17 @@
                 @else
                     <div class="brouillon-list">
                         @foreach($mesBrouillons as $article)
-                            <div class="brouillon-card">
-                                <div class="brouillon-info">
-                                    <strong style="font-size: 1.1rem; color: #fff;">{{ $article->titre }}</strong>
-                                    <br>
-                                    <small style="color: var(--color-gray);">Modifié le {{ $article->updated_at->format('d/m/Y') }}</small>
-                                </div>
-                                <div class="brouillon-actions">
-                                    <a href="{{route('article.edit', $article)}}" class="btn-premium btn-premium-outline">Modifier</a>
+                            <div>
+                                <x-card-article :article="$article" :showMeta="false"/>
 
-                                    <form action="{{ route('article.activer', $article) }}" method="POST">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="btn-premium btn-premium-primary">
-                                            Activer
-                                        </button>
-                                    </form>
-                                </div>
+                                <form action="{{ route('article.activer', $article) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit">
+                                        Activer
+                                    </button>
+                                </form>
+
                             </div>
                         @endforeach
                     </div>

@@ -126,18 +126,38 @@
             <!-- Sidebar / Meta -->
             <aside class="article-sidebar">
                 @auth
-                    @if(Auth::id() === $article->user_id && !$article->en_ligne)
-                        <div class="glass-card draft-sidebar-alert">
-                            <h3>Articles en Brouillon</h3>
-                            <p>Cet article n'est pas encore visible par le public.</p>
-                            <form action="{{ route('article.activer', $article) }}" method="POST">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit" class="btn-premium btn-premium-primary w-100">
-                                    Publier maintenant
-                                </button>
-                            </form>
+                    {{-- Authorship actions (Modifier / Supprimer) --}}
+                    @if(Auth::id() === $article->user_id)
+                        <div class="glass-card authorship-actions" style="margin-bottom: 20px;">
+                            <h3>Actions de l'auteur</h3>
+                            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                                <a href="{{ route('article.edit', $article) }}" class="btn-premium btn-premium-outline w-100" style="text-align: center;">
+                                    Modifier l'article
+                                </a>
+                                <form action="{{ route('article.destroy', $article->id) }}" method="POST" class="w-100">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-premium btn-premium-outline w-100" style="border-color: rgba(255,0,0,0.3); color: #ff6b6b;" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">
+                                        Supprimer l'article
+                                    </button>
+                                </form>
+                            </div>
                         </div>
+
+                        {{-- Activation for drafts --}}
+                        @if(!$article->en_ligne)
+                            <div class="glass-card draft-sidebar-alert">
+                                <h3>Articles en Brouillon</h3>
+                                <p>Cet article n'est pas encore visible par le public.</p>
+                                <form action="{{ route('article.activer', $article) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn-premium btn-premium-primary w-100">
+                                        Publier maintenant
+                                    </button>
+                                </form>
+                            </div>
+                        @endif
                     @endif
                 @endauth
 
