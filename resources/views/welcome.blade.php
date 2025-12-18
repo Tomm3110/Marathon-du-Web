@@ -1,21 +1,24 @@
 @extends('layout.app')
 
 @section('contenu')
-    <h1 class="main-title">Accueil</h1>
 
-    <div>
-        <a href="{{ route('article.create') }}" title="creer">
-            + créer article
-        </a>
-    </div>
+  <section class="hero">
+        <video class="hero-video-bg" autoplay loop muted playsinline>
+            <source src="{{ asset('images/Vidéo_en_boucle_infinie_générée.mp4') }}" type="video/mp4">
+        </video>
+        <div class="container-fluid">
+            <img src="{{ asset('images/TexteDiscoveries.png') }}" alt="DISCOVERIES" class="hero-title-image">
+        </div>
+    </section>
 
-    <form action="{{ route('homepage') }}" method="GET">
-        <label for="search">Mots-clés :</label>
-        <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Ex: Titre, résumé...">
 
-        <label for="rythme">Rythme :</label>
+    <form action="{{ route('homepage') }}" method="GET" class="filter-section">
+        <a href="{{ route('article.create') }}" class="create-article-btn" title="créer">+ Créer</a>
+
+        <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Mots-clés...">
+
         <select name="rythme_id" id="rythme">
-            <option value="">-- Tous les rythmes --</option>
+            <option value="">Rythme</option>
             @foreach ($rythmes as $rythme)
                 <option value="{{ $rythme->id }}" {{ request('rythme_id') == $rythme->id ? 'selected' : '' }}>
                     {{ $rythme->texte }}
@@ -23,9 +26,8 @@
             @endforeach
         </select>
 
-        <label for="access">Accessibilité :</label>
         <select name="accessibilite_id" id="access">
-            <option value="">-- Toutes --</option>
+            <option value="">Accessibilité</option>
             @foreach ($accessibilites as $access)
                 <option value="{{ $access->id }}" {{ request('accessibilite_id') == $access->id ? 'selected' : '' }}>
                     {{ $access->texte }}
@@ -33,9 +35,8 @@
             @endforeach
         </select>
 
-        <label for="conclusion">Conclusion :</label>
         <select name="conclusion_id" id="conclusion">
-            <option value="">-- Toutes --</option>
+            <option value="">Conclusion</option>
             @foreach ($conclusions as $opt)
                 <option value="{{ $opt->id }}" {{ request('conclusion_id') == $opt->id ? 'selected' : '' }}>
                     {{ $opt->texte }}
@@ -43,28 +44,34 @@
             @endforeach
         </select>
 
-        <button type="submit">Filtrer</button>
+        <button type="submit" class="btn-filter">Filtrer</button>
 
         @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
-            <a href="{{ route('homepage') }}" title="Réinitialiser">
-                [X] Effacer les filtres
-            </a>
+            <a href="{{ route('homepage') }}" class="btn-reset" title="Réinitialiser">✕ Effacer</a>
         @endif
     </form>
 
-    <hr>
 
     @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
 
-        <h2>Résultats de la recherche</h2>
+        <div class="search-results-section">
+            <div class="section-header">
+                <span class="line"></span>
+                <h2>Résultats de la recherche</h2>
+            </div>
 
-        @if ($articlesFiltres->isEmpty())
-            <p>Aucun article ne correspond à vos critères.</p>
-        @else
-            @foreach ($articlesFiltres as $article)
-                <x-card-article :article="$article" />
-            @endforeach
-        @endif
+            @if ($articlesFiltres->isEmpty())
+                <div class="no-results-card">
+                    <p>Aucun article ne correspond à vos critères. Essayez d'élargir votre recherche.</p>
+                </div>
+            @else
+                <div class="search-results-grid">
+                    @foreach ($articlesFiltres as $article)
+                        <x-card-article :article="$article" />
+                    @endforeach
+                </div>
+            @endif
+        </div>
 
     @else
         @if ($recents->isNotEmpty())
@@ -150,4 +157,5 @@
         @endauth
 
     @endif
+
 @endsection

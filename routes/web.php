@@ -35,6 +35,10 @@ Route::get('/mon-compte', [UserController::class, 'dashboard'])
     ->middleware('auth')
     ->name('user.dashboard');
 
+Route::get('/profil', function() {
+    return redirect()->route('user.dashboard');
+})->middleware('auth');
+
 
 Route::post('/article/{article}/avis', [AvisController::class, 'store'])
 ->name('avis.store');

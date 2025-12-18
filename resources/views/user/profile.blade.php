@@ -34,12 +34,7 @@
                     <div>
                         @foreach($mesBrouillons as $article)
                             <div>
-                                <div>
-                                    <strong>{{ $article->titre }}</strong>
-                                    <br>
-                                    <small>Modifié le {{ $article->updated_at->format('d/m/Y') }}</small>
-                                </div>
-                                <a href="{{route('article.edit')}}" class="btn btn-sm btn-primary">Modifier</a>
+                                <x-card-article :article="$article" :showMeta="false"/>
 
                                 <form action="{{ route('article.activer', $article) }}" method="POST">
                                     @csrf
@@ -48,6 +43,7 @@
                                         Activer
                                     </button>
                                 </form>
+
                             </div>
                         @endforeach
                     </div>
@@ -58,22 +54,9 @@
             <h3>Articles publiés</h3>
             <div class="grid">
                 @forelse($articlesPublies as $article)
-                    <div class="card">
-                        @if($article->image)
-                            <a href="{{ route('article.show', $article) }}">
-                                <img src="{{ asset($article->image) }}"
-                                     alt="{{ $article->titre }}">
-                            </a>
-                        @endif
-                        <div class="card-body">
-                            <h5>
-                                <a href="{{ route('article.show', $article) }}">
-                                    {{ $article->titre }}
-                                </a>
-                            </h5>
-                            <small class="text-muted">Publié le {{ $article->updated_at->format('d/m/Y') }}</small>
-                        </div>
-                    </div>
+                    <a href="{{route('article.show', $article)}}">
+                        <x-card-article :article="$article" :showMeta="false"/>
+                    </a>
                 @empty
                     <p class="text-muted">Vous n'avez publié aucun article pour le moment.</p>
                 @endforelse
