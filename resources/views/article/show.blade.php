@@ -12,6 +12,10 @@
 
     <h1>{{ $article->titre }}</h1>
     
+    @if($article->created_at != $article->updated_at)
+        <p><strong>Dernière modification:</strong> {{ $article->updated_at->format('d/m/Y H:i') }}</p>
+    @endif
+
     <p><strong>Auteur:</strong> {{ $article->editeur->name }}</p>
     
     @if($article->image)
