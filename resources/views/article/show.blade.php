@@ -12,6 +12,10 @@
 
     <h1>{{ $article->titre }}</h1>
     
+    @if($article->created_at != $article->updated_at)
+        <p><strong>Dernière modification:</strong> {{ $article->updated_at->format('d/m/Y H:i') }}</p>
+    @endif
+
     <p><strong>Auteur:</strong> {{ $article->editeur->name }}</p>
     
     @if($article->image)
@@ -19,10 +23,12 @@
     @endif
     
     <h2>Résumé</h2>
+    <audio controls src="{{ asset($article->media)}}"></audio>
     <p>{{ $article->resume }}</p>
     
     <h2>Contenu</h2>
     <p>{{ $article->texte }}</p>
+    
     
     <h2>Caractéristiques</h2>
     <ul>
@@ -84,11 +90,7 @@
 
         @if($article->avis->count() > 0)
             @foreach($article->avis as $commentaire)
-                <div>
-                    <p><strong>{{ $commentaire->user->name }}</strong> - <small>{{ $commentaire->created_at->format('d/m/Y H:i') }}</small></p>
-                    <p>{{ $commentaire->contenu }}</p>
-                    <hr>
-                </div>
+                <x-card-commentaire :commentaire="$commentaire" />
             @endforeach
         @else
             <p>Aucun commentaire pour le moment.</p>
@@ -133,7 +135,7 @@
     @endauth
 
     <div class="accueil">
-        <form action="{{ route('home') }}" method="GET">
+        <form action="{{ route('homepage') }}" method="GET">
             <button type="submit">
                 Accueil
             </button>

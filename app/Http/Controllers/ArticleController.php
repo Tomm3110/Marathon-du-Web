@@ -36,11 +36,15 @@ class ArticleController extends Controller
 
     public function create()
     {
-        if (! auth()->check()) {
+        if (!auth()->check()) {
             return redirect()->route('register')->with('error', 'Vous devez être connecté');
         }
 
-        return view('article.create');
+        $rythmes = \App\Models\Rythme::all();
+        $accessibilites = \App\Models\Accessibilite::all();
+        $conclusions = \App\Models\Conclusion::all();
+
+        return view('article.create', compact('rythmes', 'accessibilites', 'conclusions'));
     }
 
     public function store(Request $request)
@@ -52,7 +56,7 @@ class ArticleController extends Controller
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
             'texte' => 'required|string',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'media' => 'required|string',
             'en_ligne' => 'required|boolean',
             'rythme_id' => 'required|exists:rythmes,id',
@@ -63,8 +67,10 @@ class ArticleController extends Controller
         if ($request->hasFile('image')) {
             $imageName = time().'.'.$request->image->extension();
             $request->image->move(public_path('images'), $imageName);
-            $imagePath = '/images/'.$imageName;
-        }
+            $imagePath = '/images/' . $imageName;
+        }else {
+        $imagePath = '/storage/images/surfer.jpg';
+    }
 
         $article = Article::create([
             'titre' => $validatedData['titre'],
@@ -129,8 +135,11 @@ class ArticleController extends Controller
         if (Auth::id() !== $article->user_id) {
             abort(403);
         }
-
-        return view('article.edit', compact('article'));
+        $rythmes = \App\Models\Rythme::all();
+        $accessibilites = \App\Models\Accessibilite::all();
+        $conclusions = \App\Models\Conclusion::all();
+    
+        return view('article.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
     public function update(Request $request, Article $article)
