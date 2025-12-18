@@ -4,10 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Accessibilite;
 use App\Models\Article;
-use App\Models\Film;
 use App\Models\Rythme;
 use App\Models\Conclusion;
-use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
