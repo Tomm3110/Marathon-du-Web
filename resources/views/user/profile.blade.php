@@ -34,12 +34,7 @@
                     <div>
                         @foreach($mesBrouillons as $article)
                             <div>
-                                <div>
-                                    <strong>{{ $article->titre }}</strong>
-                                    <br>
-                                    <small>Modifié le {{ $article->updated_at->format('d/m/Y') }}</small>
-                                </div>
-                                <a href="{{route('article.edit', $article)}}" class="btn btn-sm btn-primary">Modifier</a>
+                                <x-card-article :article="$article" :showMeta="false"/>
 
                                 <form action="{{ route('article.activer', $article) }}" method="POST">
                                     @csrf
@@ -48,6 +43,7 @@
                                         Activer
                                     </button>
                                 </form>
+
                             </div>
                         @endforeach
                     </div>
