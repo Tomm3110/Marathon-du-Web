@@ -25,6 +25,7 @@
         <nav class="nav-links">
             <a href="{{ route('homepage') }}" class="nav-link">Accueil</a>
             <a href="{{ route('auteurs') }}" class="nav-link">Auteurs</a>
+            <a href="{{ route('contact') }}" class="nav-link">Contact</a>
             @auth
                 {{ Auth::user()->name }}
                 <a href="{{route("logout")}}"

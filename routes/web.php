@@ -11,13 +11,13 @@ use App\Http\Controllers\AvisController;
 
 Route::get('/', [ArticleController::class, 'home'])->name('homepage');
 
+Route::get('/home', function() {
+    return redirect('/');
+})->name('home');
+
 Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
-
-Route::get('/home', function () {
-    return redirect('/');
-})->name("home");
 
 Route::resource('article', ArticleController::class)->except(['index']);
 

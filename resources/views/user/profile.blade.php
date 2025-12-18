@@ -78,6 +78,7 @@
             </div>
         </div>
 
+        {{-- Published Articles Section --}}
         <section class="glass-card" style="margin-top: 30px;">
             <h3 class="account-section-title">Articles publiés</h3>
             @if($articlesPublies->isEmpty())
@@ -91,6 +92,7 @@
             @endif
         </section>
 
+        {{-- Suggestions Section --}}
         <section class="glass-card" style="margin-top: 30px;">
             <h2 class="account-section-title" style="font-size: 1.5rem;">👥 Suggestions de profils</h2>
 
