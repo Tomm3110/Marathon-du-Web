@@ -1,7 +1,9 @@
 <div class="container">
 
+    <x-stat-badge :user="$user" :articlesPublies="$articlesPublies"></x-stat-badge>
+
     <section>
-        <h3>Ses Ambiances (basées sur ses likes) 🎵</h3>
+        <h3>Ambiances (basées sur ses likes) 🎵</h3>
         <div class="tags-container">
             @forelse($rythmesPreferes as $rythme)
                 <span class="badge bg-info text-dark">{{ $rythme->texte }}</span>
@@ -14,14 +16,14 @@
     <hr>
 
     <section>
-        <h3>Ses articles publiés</h3>
+        <h3>Articles publiés</h3>
         <div class="grid">
             @forelse($articlesPublies as $article)
                 <div class="card" style="margin-bottom: 15px;">
                     @if($article->image)
                         <a href="{{ route('article.show', $article) }}">
                             <img src="{{ asset($article->image) }}"
-                                 alt="{{ $article->titre }}"
+                                 alt="{{ $article->titre }}">
                         </a>
                     @endif
                     <div class="card-body">
