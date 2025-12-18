@@ -132,7 +132,11 @@ class ArticleController extends Controller
         if (Auth::id() !== $article->user_id) {
             abort(403);
         }
-        return view('article.edit', compact('article'));
+        $rythmes = \App\Models\Rythme::all();
+        $accessibilites = \App\Models\Accessibilite::all();
+        $conclusions = \App\Models\Conclusion::all();
+    
+        return view('article.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
     public function update(Request $request, Article $article)
