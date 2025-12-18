@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Accessibilite;
 use App\Models\Article;
-use App\Models\Conclusion;
 use App\Models\Rythme;
+use App\Models\Conclusion;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -186,6 +186,16 @@ class ArticleController extends Controller
         return redirect()->route('article.show', ['article' => $article->id])
             ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
             ->with('success', $message);
+    }
+
+    public function destroy($id) {
+        $article = Article::findOrFail($id);
+        $article->delete();
+        $previousUrl = url()->previous();
+        if (str_contains($previousUrl, 'create') || str_contains($previousUrl, 'article/'.$id)) {
+            return redirect()->route('homepage')->with('success', 'Article supprimé');
+        }
+        return redirect()->back()->with('success', 'Article supprimé');
     }
 
     public function toggleLike(Request $request, Article $article)
