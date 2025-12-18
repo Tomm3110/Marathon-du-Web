@@ -102,6 +102,16 @@ a {
     font-weight: 600;
     font-size: 16px;
     color: #EEE;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .nav-link.custom-bold {
@@ -133,7 +143,7 @@ a {
 
 /* Main Content */
 main {
-    padding: 40px 20px;
+    padding: 0 20px 40px;
 }
 
 .main-title {
@@ -2132,7 +2142,7 @@ main form input[type="submit"]:active {
 body:has(main form[action*="article.store"]) main,
 body:has(main form[action*="profil"]) main {
     position: relative;
-    min-height: calc(100vh - 200px);
+    min-height: calc(100vh - 100px);
     overflow: hidden;
 }
 
