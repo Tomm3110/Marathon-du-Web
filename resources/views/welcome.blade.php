@@ -15,10 +15,10 @@
     <form action="{{ route('homepage') }}" method="GET" class="filter-section">
         <a href="{{ route('article.create') }}" class="create-article-btn" title="créer">+ Créer</a>
 
-        <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Mots-clés...">
+        <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Mots-clés..." class="filter-input-text">
 
-        <select name="rythme_id" id="rythme">
-            <option value="">Rythme</option>
+        <select name="rythme_id" id="rythme" class="filter-select">
+            <option value="">Rythme: Tous</option>
             @foreach ($rythmes as $rythme)
                 <option value="{{ $rythme->id }}" {{ request('rythme_id') == $rythme->id ? 'selected' : '' }}>
                     {{ $rythme->texte }}
@@ -26,8 +26,8 @@
             @endforeach
         </select>
 
-        <select name="accessibilite_id" id="access">
-            <option value="">Accessibilité</option>
+        <select name="accessibilite_id" id="access" class="filter-select">
+            <option value="">Accès: Toutes</option>
             @foreach ($accessibilites as $access)
                 <option value="{{ $access->id }}" {{ request('accessibilite_id') == $access->id ? 'selected' : '' }}>
                     {{ $access->texte }}
@@ -35,8 +35,8 @@
             @endforeach
         </select>
 
-        <select name="conclusion_id" id="conclusion">
-            <option value="">Conclusion</option>
+        <select name="conclusion_id" id="conclusion" class="filter-select">
+            <option value="">Conclusion: Toutes</option>
             @foreach ($conclusions as $opt)
                 <option value="{{ $opt->id }}" {{ request('conclusion_id') == $opt->id ? 'selected' : '' }}>
                     {{ $opt->texte }}
@@ -46,7 +46,7 @@
 
         <button type="submit" class="btn-filter">Filtrer</button>
 
-        @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
+        @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id', 'conclusion_id']))
             <a href="{{ route('homepage') }}" class="btn-reset" title="Réinitialiser">✕ Effacer</a>
         @endif
     </form>
