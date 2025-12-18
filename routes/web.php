@@ -50,3 +50,5 @@ Route::post('/article/{article}/avis', [AvisController::class, 'store'])
 Route::post('/articles/{article}/like', [ArticleController::class, 'toggleLike'])
     ->name('article.like')
     ->middleware('auth');
+
+Route::get('/article/{article}/export', [ArticleController::class, 'exportMarkdown'])->name('article.export');

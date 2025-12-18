@@ -1,12 +1,14 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Accessibilite;
 use App\Models\Article;
 use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class ArticleController extends Controller
 {
@@ -14,9 +16,9 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
-        $sessionKey = 'viewed_post_' . $article->id;
+        $sessionKey = 'viewed_post_'.$article->id;
 
-        if (!session()->has($sessionKey)) {
+        if (! session()->has($sessionKey)) {
             $article->increment('nb_vues');
             session()->put($sessionKey, true);
         }
@@ -28,13 +30,14 @@ class ArticleController extends Controller
             'conclusion',
             'rythme',
         ]);
+
         return view('article.show', compact('article'));
     }
 
     public function create()
     {
-        if (!auth()->check()) {
-        return redirect()->route('register')->with('error', 'Vous devez être connecté');
+        if (! auth()->check()) {
+            return redirect()->route('register')->with('error', 'Vous devez être connecté');
         }
 
         return view('article.create');
@@ -42,7 +45,7 @@ class ArticleController extends Controller
 
     public function store(Request $request)
     {
-        if (!Auth::user()) {
+        if (! Auth::user()) {
             abort(403);
         }
         $validatedData = $request->validate([
@@ -58,9 +61,9 @@ class ArticleController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $imageName = time() . '.' . $request->image->extension();
+            $imageName = time().'.'.$request->image->extension();
             $request->image->move(public_path('images'), $imageName);
-            $imagePath = '/images/' . $imageName;
+            $imagePath = '/images/'.$imageName;
         }
 
         $article = Article::create([
@@ -77,7 +80,7 @@ class ArticleController extends Controller
         ]);
 
         return redirect()->route('article.show', ['article' => $article->id])
-            ->with('success', 'L article "' . $article->titre . '" a été publiée avec succès !');
+            ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
     }
 
     public function home(Request $request)
@@ -126,6 +129,7 @@ class ArticleController extends Controller
         if (Auth::id() !== $article->user_id) {
             abort(403);
         }
+
         return view('article.edit', compact('article'));
     }
 
@@ -147,16 +151,16 @@ class ArticleController extends Controller
         $validatedData['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
 
         if ($request->hasFile('image')) {
-            $imageName = time() . '.' . $request->image->extension();
+            $imageName = time().'.'.$request->image->extension();
             $request->image->move(public_path('images'), $imageName);
-            $validatedData['image'] = '/images/' . $imageName;
+            $validatedData['image'] = '/images/'.$imageName;
         }
 
         $article->update($validatedData);
 
         return redirect()->route('article.show', ['article' => $article->id])
-                         ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
-                         ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
+            ->with('success', 'L article "'.$article->titre.'" a été mise à jour avec succès.')
+            ->with('success', 'L article "'.$article->titre.'" a été publiée avec succès !');
 
     }
 
@@ -168,7 +172,7 @@ class ArticleController extends Controller
         $existingVote = $article->likes()->where('user_id', $user->id)->first();
 
         if ($existingVote) {
-            if ((bool)$existingVote->pivot->nature === $nature) {
+            if ((bool) $existingVote->pivot->nature === $nature) {
                 $article->likes()->detach($user->id);
             } else {
                 $article->likes()->updateExistingPivot($user->id, ['nature' => $nature]);
@@ -177,7 +181,33 @@ class ArticleController extends Controller
         } else {
             $article->likes()->attach($user->id, ['nature' => $nature]);
         }
+
         return back();
+    }
+
+    public function exportMarkdown(Article $article) // export article in .md format
+    {
+        // prepare .md
+        $content = "# {$article->titre}\n\n";
+        $content .= "> Publié le {$article->created_at->format('d/m/Y')} par @{$article->editeur->name}\n";
+        $content .= "> Vues : {$article->nb_vues}\n";
+        $content .= "> likes : {$article->likes->where('pivot.nature', 1)->count()} | dislikes : {$article->likes->where('pivot.nature', 0)->count()}\n\n";
+        $content .= "## Résumé\n";
+        $content .= "{$article->resume}\n\n";
+        $content .= "## Contenu\n";
+        $content .= "{$article->texte}\n\n";
+        $content .= "## Caracteristiques\n";
+        $content .= "> __Rythme :__ {$article->rythme->texte}\n";
+        $content .= "> __Accessibilité :__ {$article->accessibilite->texte}\n";
+        $content .= "> __Conclusion :__ {$article->conclusion->texte}\n";
+
+        // prepare filename
+        $fileName = Str::slug($article->titre).'.md';
+
+        // send .md file
+        return response($content)
+            ->header('Content-Type', 'text/markdown')
+            ->header('Content-Disposition', "attachment; filename=\"{$fileName}\"");
     }
 
     public function activer(Article $article) {
