@@ -39,7 +39,7 @@
                                     <br>
                                     <small>Modifié le {{ $article->updated_at->format('d/m/Y') }}</small>
                                 </div>
-                                <a href="#" class="btn btn-sm btn-primary">Modifier</a>
+                                <a href="{{route('article.edit')}}" class="btn btn-sm btn-primary">Modifier</a>
 
                                 <form action="{{ route('article.activer', $article) }}" method="POST">
                                     @csrf
