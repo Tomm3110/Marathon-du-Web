@@ -35,8 +35,18 @@
             @endforeach
         </select>
 
+        <label for="conclusion">Conclusion :</label>
+        <select name="conclusion_id" id="conclusion">
+            <option value="">-- Toutes --</option>
+            @foreach ($conclusions as $opt)
+                <option value="{{ $opt->id }}" {{ request('conclusion_id') == $opt->id ? 'selected' : '' }}>
+                    {{ $opt->texte }}
+                </option>
+            @endforeach
+        </select>
+
         <button type="submit" class="btn-filter">Filtrer</button>
-        
+
         @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
             <a href="{{ route('homepage') }}" class="btn-reset" title="Réinitialiser">✕ Effacer</a>
         @endif

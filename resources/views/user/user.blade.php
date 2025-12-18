@@ -21,37 +21,31 @@
             </div>
         </div>
 
-        <div class="account-sections-grid">
-            {{-- Left column : Published articles --}}
-            <div class="glass-card">
-                <h3 class="account-section-title">
-                    Articles publiés
-                </h3>
-                @if($articlesPublies->isEmpty())
-                    <p style="color: var(--color-gray);">Cet utilisateur n'a pas encore publié d'article.</p>
-                @else
-                    <div class="brouillon-list">
-                        @foreach($articlesPublies as $article)
-                            <div class="brouillon-card">
-                                <div class="brouillon-info" style="display: flex; align-items: center; gap: 15px;">
-                                    @if($article->image)
-                                        <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" 
-                                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
-                                    @endif
-                                    <div>
-                                        <a href="{{ route('article.show', $article) }}" style="display: block; font-weight: 600; font-size: 1.1rem;">
-                                            {{ $article->titre }}
-                                        </a>
-                                        <small style="color: var(--color-gray);">Dernière mise à jour le {{ $article->updated_at->format('d/m/Y') }}</small>
-                                    </div>
-                                </div>
-                                <div class="brouillon-actions">
-                                    <a href="{{ route('article.show', $article) }}" class="btn-premium btn-premium-outline">Lire</a>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
+        <hr>
+
+        <section>
+            <h3>Ses Ambiances (basées sur ses likes) 🎵</h3>
+            <div>
+                @forelse($rythmesPreferes as $rythme)
+                    <span>{{ $rythme->texte }}</span>
+                @empty
+                    <p>Cet utilisateur n'a pas encore aimé assez d'articles pour définir son style.</p>
+                @endforelse
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="glass-card">
+            <h3>Articles publiés</h3>
+            <div class="grid">
+                @forelse($articlesPublies as $article)
+                    <a href="{{route('article.show', $article)}}">
+                        <x-card-article :article="$article" :showMeta="false"/>
+                    </a>
+                @empty
+                    <p class="text-muted">Vous n'avez publié aucun article pour le moment.</p>
+                @endforelse
             </div>
 
             {{-- Right column : Ambiances & Likes --}}
