@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Accessibilite;
 use App\Models\Article;
 use App\Models\Rythme;
+use App\Models\Conclusion;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -118,10 +119,15 @@ class ArticleController extends Controller
             $query->where('accessibilite_id', $request->accessibilite_id);
         }
 
+        if ($request->has('conclusion_id') && $request->conclusion_id != '') {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
+
         $articlesFiltres = $query->latest()->get();
 
         $rythmes = Rythme::all();
         $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
 
         $recents = Article::where('en_ligne', true)->latest()->take(3)->get();
         $populaires = Article::where('en_ligne', true)->orderByDesc('nb_vues')->take(3)->get();
@@ -131,6 +137,7 @@ class ArticleController extends Controller
             'articleUtilisateur',
             'rythmes',
             'accessibilites',
+            'conclusions',
             'recents',
             'populaires'
         ));

@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Accessibilite;
+use App\Models\Conclusion;
+use App\Models\Rythme;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -35,10 +38,12 @@ class UserController extends Controller
             return back()->with('error', 'Impossible de se suivre soi-même.');
         }
         $currentUser->suivis()->toggle($user->id);
+
         return back();
     }
 
-    public function dashboard() {
+    public function dashboard()
+    {
         $user = Auth::user();
         $user->loadCount(['suivis', 'suiveurs']);
         $articlesPublies = $user->mesArticles()
@@ -55,7 +60,7 @@ class UserController extends Controller
                 $favRythmeId = $rythmeCounts->sortDesc()->keys()->first();
                 $favoriteRythme = \App\Models\Rythme::find($favRythmeId);
                 $similarUsers = User::where('id', '!=', $user->id)
-                    ->whereHas('likes', function($query) use ($favRythmeId) {
+                    ->whereHas('likes', function ($query) use ($favRythmeId) {
                         $query->where('rythme_id', $favRythmeId);
                     })
                     ->inRandomOrder()
@@ -75,7 +80,8 @@ class UserController extends Controller
         ));
     }
 
-    public function edit(User $user) {
+    public function edit(User $user)
+    {
         if (auth()->id() !== $user->id) {
             abort(403, "Vous n'avez pas le droit de modifier ce profil.");
         }
@@ -83,7 +89,8 @@ class UserController extends Controller
         return view('user.edit', compact('user'));
     }
 
-    public function update(Request $request, User $user) {
+    public function update(Request $request, User $user)
+    {
         if (auth()->id() !== $user->id) {
             abort(403);
         }
@@ -103,15 +110,71 @@ class UserController extends Controller
                 Storage::delete($user->avatar);
             }
             $path = $request->file('avatar')->store('avatars', 'public');
-            $user->avatar = 'storage/' . $path;
+            $user->avatar = 'storage/'.$path;
         }
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $user->password = bcrypt($validated['password']);
         }
 
         $user->save();
 
         return redirect()->route('user.dashboard', $user)->with('success', 'Profil mis à jour avec succès !');
+    }
+
+    public function auteurs(Request $request)
+    {
+        $query = User::query();
+
+        // Filtre sur le nom de l'auteur (champ 'search_user')
+        if ($request->has('search_user') && $request->search_user != '') {
+            $query->where('name', 'like', "%{$request->search_user}%");
+        }
+
+        // 3. Filtre sur les articles de l'auteur
+        // On utilise whereHas pour ne garder que les auteurs qui ont au moins un article correspondant
+        $query->whereHas('mesArticles', function ($q) use ($request) {
+            $q->where('en_ligne', true); // Ta condition de base
+
+            if ($request->has('rythme_id') && $request->rythme_id != '') {
+                $q->where('rythme_id', $request->rythme_id);
+            }
+
+            if ($request->has('accessibilite_id') && $request->accessibilite_id != '') {
+                $q->where('accessibilite_id', $request->accessibilite_id);
+            }
+
+            if ($request->has('conclusion_id') && $request->conclusion_id != '') {
+                $q->where('conclusion_id', $request->conclusion_id);
+            }
+        });
+
+        // 4. On charge aussi les articles filtrés pour l'affichage dans la vue (Eager Loading)
+        $users = $query->with(['mesArticles' => function ($q) use ($request) {
+            $q->where('en_ligne', true);
+
+            if ($request->has('rythme_id') && $request->rythme_id != '') {
+                $q->where('rythme_id', $request->rythme_id);
+            }
+
+            if ($request->has('accessibilite_id') && $request->accessibilite_id != '') {
+                $q->where('accessibilite_id', $request->accessibilite_id);
+            }
+
+            if ($request->has('conclusion_id') && $request->conclusion_id != '') {
+                $q->where('conclusion_id', $request->conclusion_id);
+            }
+        }])->get();
+
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+
+        return view('user.auteurs', compact(
+            'users',
+            'rythmes',
+            'accessibilites',
+            'conclusions',
+        ));
     }
 }

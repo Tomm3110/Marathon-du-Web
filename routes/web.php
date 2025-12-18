@@ -48,3 +48,5 @@ Route::post('/articles/{article}/like', [ArticleController::class, 'toggleLike']
     ->middleware('auth');
 
 Route::get('/article/{article}/export', [ArticleController::class, 'exportMarkdown'])->name('article.export');
+
+Route::get('/auteurs', [UserController::class, 'auteurs'])->name('auteurs');
