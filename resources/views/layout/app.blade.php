@@ -40,7 +40,7 @@
     </header>
 
     <main>
-        @if(request()->routeIs('article.create'))
+        @if(request()->routeIs('article.create') || request()->routeIs('user.edit'))
             <video class="create-video-bg" autoplay loop muted playsinline>
                 <source src="{{ asset('images/Vidéo_en_boucle_infinie_générée.mp4') }}" type="video/mp4">
             </video>

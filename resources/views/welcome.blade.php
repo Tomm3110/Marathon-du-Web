@@ -12,65 +12,57 @@
     </section>
 
 
-    <div class="filter-section">
-        <a href="{{ route('article.create') }}" class="create-article-btn" title="créer">
-            + Créer un article
-        </a>
+    <form action="{{ route('homepage') }}" method="GET" class="filter-section">
+        <a href="{{ route('article.create') }}" class="create-article-btn" title="créer">+ Créer</a>
 
-        <form action="{{ route('homepage') }}" method="GET" class="filter-form">
-            <div class="filter-group">
-                <label for="search">Mots-clés</label>
-                <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Ex: Titre, résumé...">
-            </div>
+        <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="Mots-clés...">
 
-            <div class="filter-group">
-                <label for="rythme">Rythme</label>
-                <select name="rythme_id" id="rythme">
-                    <option value="">-- Tous les rythmes --</option>
-                    @foreach ($rythmes as $rythme)
-                        <option value="{{ $rythme->id }}" {{ request('rythme_id') == $rythme->id ? 'selected' : '' }}>
-                            {{ $rythme->texte }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+        <select name="rythme_id" id="rythme">
+            <option value="">Rythme</option>
+            @foreach ($rythmes as $rythme)
+                <option value="{{ $rythme->id }}" {{ request('rythme_id') == $rythme->id ? 'selected' : '' }}>
+                    {{ $rythme->texte }}
+                </option>
+            @endforeach
+        </select>
 
-            <div class="filter-group">
-                <label for="access">Accessibilité</label>
-                <select name="accessibilite_id" id="access">
-                    <option value="">-- Toutes --</option>
-                    @foreach ($accessibilites as $access)
-                        <option value="{{ $access->id }}" {{ request('accessibilite_id') == $access->id ? 'selected' : '' }}>
-                            {{ $access->texte }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+        <select name="accessibilite_id" id="access">
+            <option value="">Accessibilité</option>
+            @foreach ($accessibilites as $access)
+                <option value="{{ $access->id }}" {{ request('accessibilite_id') == $access->id ? 'selected' : '' }}>
+                    {{ $access->texte }}
+                </option>
+            @endforeach
+        </select>
 
-            <div class="filter-actions">
-                <button type="submit" class="btn-filter">Filtrer</button>
-                
-                @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
-                    <a href="{{ route('homepage') }}" class="btn-reset" title="Réinitialiser">
-                        ✕ Effacer les filtres
-                    </a>
-                @endif
-            </div>
-        </form>
-    </div>
+        <button type="submit" class="btn-filter">Filtrer</button>
+        
+        @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
+            <a href="{{ route('homepage') }}" class="btn-reset" title="Réinitialiser">✕ Effacer</a>
+        @endif
+    </form>
 
 
     @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
 
-        <h2>Résultats de la recherche</h2>
+        <div class="search-results-section">
+            <div class="section-header">
+                <span class="line"></span>
+                <h2>Résultats de la recherche</h2>
+            </div>
 
-        @if ($articlesFiltres->isEmpty())
-            <p>Aucun article ne correspond à vos critères.</p>
-        @else
-            @foreach ($articlesFiltres as $article)
-                <x-card-article :article="$article" />
-            @endforeach
-        @endif
+            @if ($articlesFiltres->isEmpty())
+                <div class="no-results-card">
+                    <p>Aucun article ne correspond à vos critères. Essayez d'élargir votre recherche.</p>
+                </div>
+            @else
+                <div class="search-results-grid">
+                    @foreach ($articlesFiltres as $article)
+                        <x-card-article :article="$article" />
+                    @endforeach
+                </div>
+            @endif
+        </div>
 
     @else
         @if ($recents->isNotEmpty())
