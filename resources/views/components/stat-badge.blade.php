@@ -6,6 +6,7 @@
     <div class="stats">
         <span><strong>{{ $user->suiveurs_count }}</strong> Abonnés</span> |
         <span><strong>{{ $user->suivis_count }}</strong> Abonnements</span>
+        <span><strong>{{ $articlesPublies->count() }}</strong>Articles publiés</span>
     </div>
 
     <x-card-button-follow :user="$user" />
