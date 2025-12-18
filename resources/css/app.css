@@ -1918,3 +1918,220 @@ main form input[type="submit"]:active {
         justify-content: center;
     }
 }
+
+/* ===== ARTICLE CREATE PAGE ===== */
+
+/* Video background for create page */
+body:has(main form[action*="article.store"]) main {
+    position: relative;
+    min-height: calc(100vh - 200px);
+    overflow: hidden;
+}
+
+body:has(main form[action*="article.store"]) main::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/Vidéo_en_boucle_infinie_générée.mp4');
+    background-size: cover;
+    background-position: center;
+    filter: blur(12px) brightness(0.4);
+    z-index: -1;
+}
+
+/* Alternative: Using video element styling if added to HTML */
+main .create-video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(12px) brightness(0.4);
+    z-index: -1;
+}
+
+/* Page container */
+main h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Unbounded', sans-serif;
+    margin-bottom: var(--spacing-2xl);
+    text-align: center;
+}
+
+/* Form styling */
+main form {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl);
+    background: rgba(26, 26, 26, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+main form>div {
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Labels */
+main form label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-light-gray);
+    margin-bottom: var(--spacing-sm);
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Text inputs */
+main form input[type="text"],
+main form input[type="file"] {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+main form input[type="text"]:focus,
+main form input[type="file"]:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Textareas */
+main form textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+main form textarea:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+main form textarea#texte {
+    min-height: 200px;
+}
+
+/* Select dropdowns */
+main form select {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+main form select:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+main form select option {
+    background: #1A1A1A;
+    color: #fff;
+    padding: 8px;
+}
+
+/* Checkbox */
+main form input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #FFFFFF;
+}
+
+main form input[type="hidden"]+input[type="checkbox"] {
+    margin-left: 0;
+}
+
+/* Error messages */
+main form p {
+    color: #CCCCCC;
+    font-size: 0.9rem;
+    margin-top: var(--spacing-xs);
+}
+
+/* Submit button */
+main form button[type="submit"] {
+    width: 100%;
+    padding: 14px 28px;
+    background: #FFFFFF;
+    color: #0F0F0F;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Outfit', sans-serif;
+    margin-top: var(--spacing-lg);
+}
+
+main form button[type="submit"]:hover {
+    background: #CCCCCC;
+    transform: translateY(-2px);
+}
+
+main form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* File input styling */
+main form input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+main form input[type="file"]::file-selector-button {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    margin-right: 12px;
+}
+
+main form input[type="file"]::file-selector-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    main h1 {
+        font-size: 2rem;
+    }
+
+    main form {
+        padding: var(--spacing-lg);
+    }
+}
