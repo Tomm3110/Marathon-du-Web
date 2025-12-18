@@ -25,10 +25,19 @@ Route::get('/home', function () {
 
 Route::resource('article', ArticleController::class)->except(['index', 'destroy']);
 
+Route::patch('/article/{article}/activer', [ArticleController::class, 'activer'])
+    ->middleware("auth")
+    ->name('article.activer');
+
 Route::get('/profil/{user}', [UserController::class, 'show'])->name('user.show');
 Route::post('/profil/{user}/follow', [UserController::class, 'toggleFollow'])
     ->middleware('auth')
     ->name('user.follow');
+
+Route::middleware('auth')->group(function () {
+    Route::get('profil/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('profil/{user}', [UserController::class, 'update'])->name('user.update');
+});
 
 Route::get('/mon-compte', [UserController::class, 'dashboard'])
     ->middleware('auth')
