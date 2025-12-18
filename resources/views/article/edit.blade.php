@@ -51,37 +51,41 @@
             @enderror
         </div>
         
-        <div>
-            <label for="rythme_id">Rythme:</label>
-            <input type="number" name="rythme_id" id="rythme_id" value="{{ old('rythme_id', $article->rythme_id) }}" required>
-            @error('rythme_id')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+    <div>
+        <label for="rythme_id">Rythme:</label>
+            <select name="rythme_id" id="rythme_id" required>
+                <option value="">-- Choisir un rythme --</option>
+                @foreach($rythmes as $rythme)
+                    <option value="{{ $rythme->id }}" {{ old('rythme_id', $article->rythme_id) == $rythme->id ? 'selected' : '' }}>
+                        {{ $rythme->texte }}
+                    </option>
+                @endforeach
+            </select>
+    </div>
 
-        <div>
-            <label for="accessibilite_id">Accessibilité:</label>
-            <input type="number" name="accessibilite_id" id="accessibilite_id" value="{{ old('accessibilite_id', $article->accessibilite_id) }}" required>
-            @error('accessibilite_id')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+    <div>
+        <label for="accessibilite_id">Accessibilité:</label>
+            <select name="accessibilite_id" id="accessibilite_id" required>
+                <option value="">-- Choisir une accessibilité --</option>
+                @foreach($accessibilites as $accessibilite)
+                    <option value="{{ $accessibilite->id }}" {{ old('accessibilite_id', $article->accessibilite_id) == $accessibilite->id ? 'selected' : '' }}>
+                        {{ $accessibilite->texte }}
+                    </option>
+                @endforeach
+            </select>
+    </div>
 
-        <div>
-            <label for="conclusion_id">Conclusion:</label>
-            <input type="number" name="conclusion_id" id="conclusion_id" value="{{ old('conclusion_id', $article->conclusion_id) }}" required>
-            @error('conclusion_id')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
-        
-        <div>
-            <label for="en_ligne">En ligne:</label>
-            <input type="checkbox" name="en_ligne" id="en_ligne" value="1" {{ old('en_ligne', $article->en_ligne) ? 'checked' : '' }}>
-            @error('en_ligne')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+    <div>
+        <label for="conclusion_id">Conclusion:</label>
+            <select name="conclusion_id" id="conclusion_id" required>
+                <option value="">-- Choisir une conclusion --</option>
+                @foreach($conclusions as $conclusion)
+                    <option value="{{ $conclusion->id }}" {{ old('conclusion_id', $article->conclusion_id) == $conclusion->id ? 'selected' : '' }}>
+                        {{ $conclusion->texte }}
+                    </option>
+                @endforeach
+            </select>
+    </div>
         
         <button type="submit">Mettre à jour l'article</button>
         <a href="{{ route('article.show', $article) }}">Annuler</a>
