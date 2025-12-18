@@ -35,17 +35,8 @@
                 @else
                     <div class="brouillon-list">
                         @foreach($mesBrouillons as $article)
-                            <div>
+                            <div class="glass-card" style="padding: 15px; margin-bottom: 20px;">
                                 <x-card-article :article="$article" :showMeta="false"/>
-
-                                <form action="{{ route('article.activer', $article) }}" method="POST">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit">
-                                        Activer
-                                    </button>
-                                </form>
-
                             </div>
                         @endforeach
                     </div>

@@ -60,13 +60,11 @@
         <div class="article-main-grid">
             <div class="article-body-column">
                 <div class="glass-card article-card">
-                    <h2 class="section-title">Résumé</h2>
                     @if($article->media)
                         <div class="audio-container">
                             <audio controls src="{{ asset($article->media)}}" class="premium-audio"></audio>
                         </div>
                     @endif
-                    <p class="article-resume">{{ $article->resume }}</p>
                     
                     <div class="divider"></div>
 
