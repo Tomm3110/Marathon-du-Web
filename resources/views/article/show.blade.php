@@ -20,7 +20,8 @@
             <button type="submit" onclick=" return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">
                 Supprimer
             </button>
-        </form>    @endif
+        </form>
+    @endif
     
     @if($article->created_at != $article->updated_at)
         <p><strong>Dernière modification:</strong> {{ $article->updated_at->format('d/m/Y H:i') }}</p>
@@ -106,9 +107,9 @@
     @endauth
 
     <div class="accueil">
-        <form action="{{ route('homepage') }}" method="GET">
+        <form action="{{ url()->previous() }}" method="GET">
             <button type="submit">
-                Accueil
+                Retour
             </button>
         </form>
     </div>
