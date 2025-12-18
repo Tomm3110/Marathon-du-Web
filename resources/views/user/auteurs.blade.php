@@ -1,7 +1,6 @@
 @extends('layout.app')
 
 @section('contenu')
-
     <h1>Auteurs</h1>
 
     <form action="{{ route('auteurs') }}" method="GET">
@@ -47,6 +46,12 @@
         <button type="submit">
             Filtrer
         </button>
+
+        @if (request()->hasAny(['search', 'rythme_id', 'accessibilite_id']))
+            <a href="{{ route('homepage') }}" title="Réinitialiser">
+                [X] Effacer les filtres
+            </a>
+        @endif
     </form>
 
     <div>
@@ -60,5 +65,4 @@
             <hr>
         @endforeach
     </div>
-
 @endsection
