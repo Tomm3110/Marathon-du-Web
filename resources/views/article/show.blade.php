@@ -11,6 +11,16 @@
     @endif
 
     <h1>{{ $article->titre }}</h1>
+
+    @if(Auth::check() && $article->user_id === Auth::id())
+        <a href="{{ route('article.edit', $article) }}">Modifier</a>
+        <form action="{{ route('article.destroy', $article->id) }}" method="POST">
+            @csrf
+            @method('DELETE')
+            <button type="submit" onclick=" return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">
+                Supprimer
+            </button>
+        </form>    @endif
     
     @if($article->created_at != $article->updated_at)
         <p><strong>Dernière modification:</strong> {{ $article->updated_at->format('d/m/Y H:i') }}</p>
