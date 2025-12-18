@@ -1,18 +1,24 @@
 @extends("layout.app")
 
 @section("contenu")
-    <div>
-        <div>
-            <h1>{{ $user->name }}</h1>
-            <img src="../../../resources/images/no-profile-picture.png" alt="">
-            <p>Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
-
-            <div>
-                <span><strong>{{ $user->suiveurs_count }}</strong> Abonnés</span> |
-                <span><strong>{{ $user->suivis_count }}</strong> Abonnements</span>
+    <div class="account-container">
+        <div class="profile-hero">
+            <div class="profile-avatar-container">
+                <img src="{{ asset($user->avatar ?: 'images/no-profile-picture.png') }}" alt="Avatar de {{ $user->name }}">
             </div>
+            <div class="profile-info">
+                <h1>{{ $user->name }}</h1>
+                <p>Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
 
-            <x-card-button-follow :user="$user" />
+                <div style="margin: 15px 0; color: var(--color-medium-gray);">
+                    <span style="color: #fff; font-weight: 700;">{{ $user->suiveurs_count }}</span> Abonnés |
+                    <span style="color: #fff; font-weight: 700;">{{ $user->suivis_count }}</span> Abonnements
+                </div>
+
+                <div class="profile-actions" style="margin-top: 20px;">
+                    <x-card-button-follow :user="$user" />
+                </div>
+            </div>
         </div>
 
         <hr>
@@ -30,49 +36,52 @@
 
         <hr>
 
-        <section>
+        <section class="glass-card">
             <h3>Articles publiés</h3>
-            <div>
+            <div class="grid">
                 @forelse($articlesPublies as $article)
-                    <div>
-                        @if($article->image)
-                            <a href="{{ route('article.show', $article) }}">
-                                <img src="{{ asset($article->image) }}"
-                                     alt="{{ $article->titre }}">
-                            </a>
-                        @endif
-                        <div>
-                            <h5>
-                                <a href="{{ route('article.show', $article) }}">
-                                    {{ $article->titre }}
-                                </a>
-                            </h5>
-                            <small>Publié le {{ $article->updated_at->format('d/m/Y') }}</small>
-                        </div>
-                    </div>
+                    <a href="{{route('article.show', $article)}}">
+                        <x-card-article :article="$article" :showMeta="false"/>
+                    </a>
                 @empty
-                    <p>Cet utilisateur n'a pas encore publié d'article.</p>
+                    <p class="text-muted">Vous n'avez publié aucun article pour le moment.</p>
                 @endforelse
             </div>
-        </section>
 
-        <hr>
-
-        <section>
-            <h3>Articles qu'il aime ❤️</h3>
-            <div>
-                @forelse($user->likes as $article)
-                    <div>
-                        <div>
-                            <a href="{{ route('article.show', $article) }}">
-                                <h5>{{ $article->titre }}</h5>
-                            </a>
-                        </div>
+            {{-- Right column : Ambiances & Likes --}}
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="glass-card">
+                    <h3 class="account-section-title">
+                        Ambiances favorites
+                    </h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        @forelse($rythmesPreferes as $rythme)
+                            <span style="padding: 6px 12px; background: rgba(255, 255, 255, 0.1); border-radius: 20px; font-size: 0.9rem;">
+                                {{ $rythme->texte }}
+                            </span>
+                        @empty
+                            <p style="color: var(--color-gray); font-size: 0.9rem;">Pas encore d'ambiance définie.</p>
+                        @endforelse
                     </div>
-                @empty
-                    <p>Aucun like pour le moment.</p>
-                @endforelse
+                </div>
+
+                <div class="glass-card">
+                    <h3 class="account-section-title">
+                        Articles aimés
+                    </h3>
+                    @if($user->likes->isEmpty())
+                        <p style="color: var(--color-gray);">Aucun like pour le moment.</p>
+                    @else
+                        <ul class="list-premium">
+                            @foreach($user->likes as $article)
+                                <li class="list-item-premium">
+                                    <a href="{{ route('article.show', $article) }}">{{ $article->titre }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
             </div>
-        </section>
+        </div>
     </div>
 @endsection

@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Film;
 use App\Models\Rythme;
 use App\Models\Conclusion;
+use App\Models\Rythme;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -38,7 +39,7 @@ class ArticleController extends Controller
 
     public function create()
     {
-        if (!auth()->check()) {
+        if (! auth()->check()) {
             return redirect()->route('register')->with('error', 'Vous devez être connecté');
         }
 
@@ -67,9 +68,8 @@ class ArticleController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $imageName = time().'.'.$request->image->extension();
-            $request->image->move(public_path('images'), $imageName);
-            $imagePath = '/images/' . $imageName;
+            $path = $request->file('image')->store('articles/images', 'public');
+            $imagePath = '/storage/'.$path;
         }
 
         $article = Article::create([
@@ -86,9 +86,9 @@ class ArticleController extends Controller
         ]);
 
         if ($article->en_ligne) {
-            $message = 'L\'article "' . $article->titre . '" a été publié avec succès !';
+            $message = 'L\'article "'.$article->titre.'" a été publié avec succès !';
         } else {
-            $message = 'Votre brouillon "' . $article->titre . '" a été sauvegardé. Vous pourrez le publier plus tard.';
+            $message = 'Votre brouillon "'.$article->titre.'" a été sauvegardé. Vous pourrez le publier plus tard.';
         }
 
         return redirect()->route('article.show', ['article' => $article->id])
@@ -150,7 +150,7 @@ class ArticleController extends Controller
         $rythmes = \App\Models\Rythme::all();
         $accessibilites = \App\Models\Accessibilite::all();
         $conclusions = \App\Models\Conclusion::all();
-    
+
         return view('article.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions'));
     }
 
@@ -246,9 +246,11 @@ class ArticleController extends Controller
             ->header('Content-Disposition', "attachment; filename=\"{$fileName}\"");
     }
 
-    public function activer(Article $article) {
+    public function activer(Article $article)
+    {
         $article->en_ligne = true;
         $article->save();
+
         return back()->with('success', 'L\'article a été publié avec succès !');
     }
 }

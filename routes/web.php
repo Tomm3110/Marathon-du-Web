@@ -16,7 +16,7 @@ Route::get('/contact', function () {
 })->name("contact");
 
 Route::get('/home', function () {
-    return view('home');
+    return redirect('/');
 })->name("home");
 
 Route::resource('article', ArticleController::class)->except(['index']);
@@ -38,6 +38,10 @@ Route::middleware('auth')->group(function () {
 Route::get('/mon-compte', [UserController::class, 'dashboard'])
     ->middleware('auth')
     ->name('user.dashboard');
+
+Route::get('/profil', function() {
+    return redirect()->route('user.dashboard');
+})->middleware('auth');
 
 
 Route::post('/article/{article}/avis', [AvisController::class, 'store'])

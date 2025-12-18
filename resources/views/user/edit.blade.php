@@ -26,15 +26,20 @@
                 @enderror
             </div>
 
-            <div>
+            <div class="avatar-edit-section">
                 <label for="avatar">Photo de profil :</label>
-                <br>
-                @if($user->avatar)
-                    <img src="{{ asset($user->avatar) }}" alt="Avatar actuel" width="100">
-                @endif
-                <input type="file" name="avatar" id="avatar" accept="image/*">
+                <div class="avatar-edit-container">
+                    @if($user->avatar)
+                        <div class="avatar-preview">
+                            <img src="{{ asset($user->avatar) }}" alt="Avatar actuel">
+                        </div>
+                    @endif
+                    <div class="avatar-input-wrapper">
+                        <input type="file" name="avatar" id="avatar" accept="image/*">
+                    </div>
+                </div>
                 @error('avatar')
-                <p>{{ $message }}</p>
+                    <p class="error-text">{{ $message }}</p>
                 @enderror
             </div>
 
