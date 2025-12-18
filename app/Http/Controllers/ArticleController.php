@@ -34,10 +34,14 @@ class ArticleController extends Controller
     public function create()
     {
         if (!auth()->check()) {
-        return redirect()->route('register')->with('error', 'Vous devez être connecté');
+            return redirect()->route('register')->with('error', 'Vous devez être connecté');
         }
 
-        return view('article.create');
+        $rythmes = \App\Models\Rythme::all();
+        $accessibilites = \App\Models\Accessibilite::all();
+        $conclusions = \App\Models\Conclusion::all();
+
+        return view('article.create', compact('rythmes', 'accessibilites', 'conclusions'));
     }
 
     public function store(Request $request)
