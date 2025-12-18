@@ -1469,9 +1469,16 @@ main form input[type="submit"]:active {
     background: rgba(255, 255, 255, 0.1);
 }
 
-.btn-vote-premium.active {
-    background: #fff;
-    color: #000;
+.btn-vote-premium.active-like {
+    background: #51cf66;
+    color: #fff;
+    border-color: #51cf66;
+}
+
+.btn-vote-premium.active-dislike {
+    background: #ff6b6b;
+    color: #fff;
+    border-color: #ff6b6b;
 }
 
 .vote-counts {
