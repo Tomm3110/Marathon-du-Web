@@ -135,7 +135,7 @@
     @endauth
 
     <div class="accueil">
-        <form action="{{ route('home') }}" method="GET">
+        <form action="{{ route('homepage') }}" method="GET">
             <button type="submit">
                 Accueil
             </button>
