@@ -1,12 +1,15 @@
 @props(['article'])
-<article class="grid-article">
-    <h4>{{ $article->titre }}</h4>
-    <div class="article-meta-small">Par {{"@" . $article->user_id }} • mis à jour le {{ $article->updated_at?->format('d/m/Y') ?? $article->created_at->format('d/m/Y')}}</div>
+<article class="card-article">
     @if ($article->image)
-        <div class="grid-image">
-            <img src="{{ asset($article->image) }}" alt="Disco">
+        <div class="card-article-image">
+            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
         </div>
     @endif
-    <p class="sidebar-excerpt"> {{ $article->resume }}</p>
-    <a href="{{ route('article.show', $article->id) }}" class="read-more-small">Lire la suite ➝</a>
+    
+    <div class="card-article-content">
+        <h4>{{ $article->titre }}</h4>
+        <p class="card-article-excerpt">{{ $article->resume }}</p>
+        <div class="card-article-meta">Par @{{ $article->user_id }} • Tout a déjà été raconté sur le disco. Ou presque.</div>
+        <a href="{{ route('article.show', $article->id) }}" class="read-more-small">Continuer vers la suite ➝</a>
+    </div>
 </article>
