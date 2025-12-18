@@ -9,7 +9,7 @@
         <div class="d-flex align-items-center">
             <img src="{{ $user->avatar }}" alt="Mon Avatar" class="avatar-lg">
             <div class="ms-3">
-                <h1>Bonjour, {{ $user->name }} 👋</h1>
+                <h1>{{ $user->name }} </h1>
                 <p>{{ $user->email }}</p>
 
                 <a href="{{ route('user.edit', $user) }}" class="btn btn-outline-primary btn-sm">
@@ -21,6 +21,8 @@
 
     <hr>
 
+        <x-stat-badge :user="$user" :articlesPublies="$articlesPublies"></x-stat-badge>
+
     <div class="row">
         <div class="col-md-12 mb-4">
             <h3>Mes articles en cours de rédaction</h3>
@@ -29,13 +31,13 @@
             @else
                 <div class="list-group">
                     @foreach($mesBrouillons as $article)
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
                             <div>
                                 <strong>{{ $article->titre }}</strong>
                                 <br>
                                 <small class="text-muted">Modifié le {{ $article->updated_at->format('d/m/Y') }}</small>
                             </div>
-                            <a href="#" class="btn btn-sm btn-primary">Modifier</a>
+                            <a href="{{route('article.edit', $article)}}">Modifier</a>
 
                             <form action="{{ route('article.activer', $article) }}" method="POST">
                                 @csrf
@@ -49,6 +51,31 @@
                 </div>
             @endif
         </div>
+
+        <section>
+            <h3>Articles publiés</h3>
+            <div class="grid">
+                @forelse($articlesPublies as $article)
+                    <div class="card">
+                        @if($article->image)
+                            <a href="{{ route('article.show', $article) }}">
+                                <img src="{{ asset($article->image) }}"
+                                     alt="{{ $article->titre }}">
+                            </a>
+                        @endif
+                        <div class="card-body">
+                            <h5>
+                                <a href="{{ route('article.show', $article) }}">
+                                    {{ $article->titre }}
+                                </a>
+                            </h5>
+                            <small class="text-muted">Publié le {{ $article->updated_at->format('d/m/Y') }}</small>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-muted">Vous n'avez publié aucun article pour le moment.</p>
+                @endforelse
+            </div>
 
         <div class="col-md-6">
             <h3>Mes Favoris</h3>
@@ -86,6 +113,7 @@
                 @endif
             </div>
         </div>
+        </section>
     </div>
 
         <section class="suggestions-section" style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 30px;">
